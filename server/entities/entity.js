@@ -1,6 +1,6 @@
 'use strict'
 import { entityIdCounterGet, entityIdCounterAdd, entitiesListAdd } from '../global_variables.js'
-import { inDeg, inRad, sleep, normalizeDeg } from '../../shared/constants.js';
+import {inDeg, inRad, sleep, normalizeDeg, MAP_WIDTH, MAP_HEIGHT} from '../../shared/constants.js';
 
 
 export class Entity {
@@ -104,17 +104,16 @@ export class Entity {
             yWithDelta = this.y + this.speed * (Math.round(((Math.sin(inRad(this.deg) - Math.PI / 2 + Number.EPSILON) * 1000))) / 1000);
 
             if (xWithDelta < 0) { // this section is for going out of bounds. Should be changed to fit maps.
-                // TODO: Replace magic numbers for map width and height variables.
-                this.x = 1200;
-            } else if (xWithDelta > 1200) {
+                this.x = MAP_WIDTH;
+            } else if (xWithDelta > MAP_WIDTH) {
                 this.x = 0;
             } else {
                 this.x = xWithDelta;
             }
 
             if (yWithDelta < 0) {
-                this.y = 600;
-            } else if (yWithDelta > 600) {
+                this.y = MAP_HEIGHT;
+            } else if (yWithDelta > MAP_HEIGHT) {
                 this.y = 0;
             } else {
                 this.y = yWithDelta;

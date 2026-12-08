@@ -1,13 +1,13 @@
 'use strict'
 
+import {MAP_HEIGHT, MAP_WIDTH} from "../../shared/constants.js";
+
 export const map = document.createElement('canvas');
 export const mapCtx = map.getContext('2d');
-map.width = document.body.clientWidth;
-map.height = document.body.clientHeight;
-export const mapWidth = map.width;
-export const mapHeight = map.height;
-export const gameZone = document.getElementById('game-zone');
-gameZone.appendChild(map);
+map.width = MAP_WIDTH;
+map.height = MAP_HEIGHT;
+export const GAME_ZONE = document.getElementById('game-zone');
+GAME_ZONE.appendChild(map);
 
 export let status = document.getElementById('status');
 export let shield = document.getElementById('shield');
