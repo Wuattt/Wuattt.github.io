@@ -54,15 +54,10 @@ import { socket } from './multiplayer.js';
                   } else {
                       controlledEntity = dragon;
                   }
-                  break;
+                  break;*/
               case '/reset':
-                  dragon.x = 450;
-                  dragon.y = 322;
-                  dragon.deg = 90;
-                  cyclops.x = 650;
-                  cyclops.y = 322;
-                  cyclops.deg = 270;
-                  break;
+                  socket.emit('reset');
+                  break;/*
               case '/heal':
                   entitiesListGet().forEach((entity) => {
                       if (!entity.isDead) {

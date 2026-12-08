@@ -134,7 +134,19 @@ io.on('connection', (socket) => {
         });
         socket.on('shoot laser', (targetX, targetY, shootingEntity) => {
             io.emit('shoot laser', targetX, targetY, shootingEntity)
-        })
+        });
+        socket.on('reset', () => {
+            dragon.x = 450;
+            dragon.y = 322;
+            dragon.deg = 90;
+            dragon.acceleration = 0;
+            dragon.updateSpeed();
+            cyclops.x = 650;
+            cyclops.y = 322;
+            cyclops.deg = 270;
+            cyclops.acceleration = 0;
+            cyclops.updateSpeed();
+        });
     }
 });
 

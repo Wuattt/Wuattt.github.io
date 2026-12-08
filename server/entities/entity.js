@@ -96,14 +96,34 @@ export class Entity {
             await sleep (10);
         };
     }
-    async accelerate () {
+    async moveForwardLoop () {
+        let xWithDelta = null;
+        let yWithDelta = null;
         while (true) {
-            this.x += this.speed * (Math.round(((Math.cos(inRad(this.deg) - Math.PI / 2 + Number.EPSILON) * 1000))) / 1000);
-            this.y += this.speed * (Math.round(((Math.sin(inRad(this.deg) - Math.PI / 2 + Number.EPSILON) * 1000))) / 1000);
+            xWithDelta = this.x + this.speed * (Math.round(((Math.cos(inRad(this.deg) - Math.PI / 2 + Number.EPSILON) * 1000))) / 1000);
+            yWithDelta = this.y + this.speed * (Math.round(((Math.sin(inRad(this.deg) - Math.PI / 2 + Number.EPSILON) * 1000))) / 1000);
+
+            if (xWithDelta < 0) { // this section is for going out of bounds. Should be changed to fit maps.
+                // TODO: Replace magic numbers for map width and height variables.
+                this.x = 1200;
+            } else if (xWithDelta > 1200) {
+                this.x = 0;
+            } else {
+                this.x = xWithDelta;
+            }
+
+            if (yWithDelta < 0) {
+                this.y = 600;
+            } else if (yWithDelta > 600) {
+                this.y = 0;
+            } else {
+                this.y = yWithDelta;
+            }
+
             await sleep(10);
         }
     }
-    async decelerate () {
+    async decelerate () { // not used for now, reserved for smaller ships. maybe will delete later, because moveForwardLoop() can do the same function with negative speed.
         while (true) {
             if (this.momentumAlong >= 0) {
                 break
