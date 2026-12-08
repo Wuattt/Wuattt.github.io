@@ -1,5 +1,5 @@
 let entities = new Map;
-export function entitiesAdd (entity) {
+export function entitiesSet (entity) {
     entities.set(entity.id, entity);
 }
 export function entitiesDelete (entity) {

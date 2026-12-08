@@ -10,8 +10,8 @@ export const GAME_ZONE = document.getElementById('game-zone');
 GAME_ZONE.appendChild(map);
 
 export let status = document.getElementById('status');
-export let shield = document.getElementById('shield');
 export let hull = document.getElementById('hull');
+export let shield = document.getElementById('shield');
 export let shield_setup = document.getElementById('shields_setup');
 export let shield_draw = document.getElementById('shields_draw');
 export let lasers = document.getElementById('lasers');
