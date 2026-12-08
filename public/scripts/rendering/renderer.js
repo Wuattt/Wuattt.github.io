@@ -1,18 +1,34 @@
 //work in progress
 import { TICK_INTERVAL, inRad } from '../../../shared/constants.js';
-import { mapCtx, map } from '../DOM_variables.js'
-import { entitiesGet } from '../gamestate_variables.js'
+import {
+    mapCtx,
+    map,
+    hull,
+    shield,
+    engine_speed,
+    lasers_setup,
+    shield_setup,
+    shield_draw,
+    lasers, engine_setup, lasers_draw, engine_draw, capacitor, energy_generation, generator
+} from '../DOM_variables.js'
+import { entitiesGet, controlledEntityGet } from '../gamestate_variables.js'
 import { SPRITES, ENTITY_VISUALS } from './sprites.js'
-//import { controlledEntity } from '../controller.js';
+import {gameReady} from "../loading.js";
 
 function clearMap () {
     mapCtx.clearRect(0, 0, map.width, map.height);
 }
-/* 
+let controlledEntity = null;
+const assignControlledEntity = async () => {
+    await gameReady;
+    controlledEntity = controlledEntityGet();
+};
+assignControlledEntity();
+
 const updateStatus = () => {
     if (controlledEntity) {
         hull.innerHTML = `Hull: ${controlledEntity.health}`;
-        shield.innerHTML = `Shield: ${controlledEntity.shieldEnergyStored} GW`;
+        /*shield.innerHTML = `Shield: ${controlledEntity.shieldEnergyStored} GW`;
         shield_setup.innerHTML = `Shield setup: ${controlledEntity.shieldEnergyAllocated} GW/s`;
         shield_draw.innerHTML = `Shield draw: ${controlledEntity.shieldEnergyDraw} GW/s`;
         lasers.innerHTML = `Lasers: ${controlledEntity.lasersEnergyStored} GW`;
@@ -24,8 +40,10 @@ const updateStatus = () => {
         capacitor.innerHTML = `Capacitor: ${controlledEntity.energy} GW`;
         generator.innerHTML = `Generator: ${controlledEntity.generatorStrength} GW/s`;
         energy_generation.innerHTML = `Energy generation: ${controlledEntity.generatorStrength - controlledEntity.lasersEnergyDraw - controlledEntity.shieldEnergyDraw - controlledEntity.engineEnergyDraw} GW/s`;
+    */
     }
-} */
+
+}
 
 const render = (entity) => {
     const sprite = SPRITES[entity.type];
@@ -49,4 +67,5 @@ export const startRendering = () => setInterval(() => {
     entitiesGet().forEach((entity) => {
         render(entity);
     })
+    updateStatus();
 }, TICK_INTERVAL);
