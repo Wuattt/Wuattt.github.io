@@ -1,5 +1,5 @@
 //work in progress
-import {BROADCAST_INTERVAL, CRUISER_BROADCAST_INTERVAL} from '../shared/constants.js';
+import {BROADCAST_INTERVAL} from '../shared/constants.js';
 import { io } from './server.js'
 import {ENTITY_TYPE, BYTES_PER_ENTITY, BYTES_PER_CRUISER} from '../shared/network_protocol.js'
 import {cruisersGet, entitiesListGet} from './global_variables.js';
@@ -12,13 +12,8 @@ export const SET_BROADCAST_INTERVAL = () => {
     cruisersTimeloop ? clearInterval(cruisersTimeloop) : 0;
     io.on('connection', (socket) => {
         entitiesTimeloop = setInterval(() => {
-            socket.emit('updateEntitiesState', packEntitiesState(Array.from(entitiesListGet())));
+            socket.emit('updateServerState', packEntitiesState(Array.from(entitiesListGet())), packCruiserState(cruisersGet()));
         }, (BROADCAST_INTERVAL));
-    });
-    io.on('connection', (socket) => {
-        cruisersTimeloop = setInterval(() => {
-            socket.emit('updateCruisersState', packCruiserState(cruisersGet()));
-        }, (CRUISER_BROADCAST_INTERVAL));
     });
 }
 

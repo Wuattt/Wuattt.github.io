@@ -1,7 +1,7 @@
 //here should be network optimization
 import { socket } from './multiplayer.js';
 import { ENTITY_TYPE, BYTES_PER_ENTITY, BYTES_PER_CRUISER } from '../../shared/network_protocol.js'
-import {applyCruisersState, applyServerState} from './sync.js'
+import {applyCruisersState, setEntities} from './sync.js'
 import {markFirstStateReceived} from "./loading.js";
 
 const TYPE_NAMES = Object.fromEntries(
@@ -47,13 +47,11 @@ const unpackCruisersState = (buffer) => {
 }
 
 let isFirstTime = true;
-socket.on('updateEntitiesState', (buffer) => {
-    applyServerState(unpackEntitiesState(buffer));
-});
-socket.on('updateCruisersState', (buffer) => {
-    applyCruisersState(unpackCruisersState(buffer));
+socket.on('updateServerState', (entities, cruisersState) => {
+    setEntities(unpackEntitiesState(entities));
+    applyCruisersState(unpackCruisersState(cruisersState));
     if (isFirstTime) {
         markFirstStateReceived();
         isFirstTime = false;
     }
-})
+});

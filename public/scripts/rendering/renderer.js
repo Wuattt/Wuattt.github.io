@@ -11,7 +11,7 @@ import {
     shield_draw,
     lasers, engine_setup, lasers_draw, engine_draw, capacitor, energy_generation, generator
 } from '../DOM_variables.js'
-import { entitiesGet, controlledEntityGet } from '../gamestate_variables.js'
+import {entitiesGet, controlledEntityGet, entitiesFind} from '../gamestate_variables.js'
 import { SPRITES, ENTITY_VISUALS } from './sprites.js'
 import {gameReady} from "../loading.js";
 
@@ -19,14 +19,11 @@ function clearMap () {
     mapCtx.clearRect(0, 0, map.width, map.height);
 }
 let controlledEntity = null;
-const assignControlledEntity = async () => {
-    await gameReady;
-    controlledEntity = controlledEntityGet();
-};
-assignControlledEntity();
+
 
 const updateStatus = () => {
     if (controlledEntity) {
+        console.log('dragon energy: ' + controlledEntity.energy);
         hull.innerHTML = `Hull: ${controlledEntity.health}`;
         shield.innerHTML = `Shield: ${controlledEntity.shieldEnergyStored} GW`;
         /*
@@ -67,9 +64,12 @@ const render = (entity) => {
     mapCtx.strokeStyle = 'white'; */
 }
 
-export const startRendering = () => {
+export const startRendering = async () => {
+    await gameReady;
     setInterval(() => {
         clearMap();
+        controlledEntity = entitiesFind(controlledEntityGet().id);
+        console.log(controlledEntity);
         entitiesGet().forEach((entity) => {
             render(entity);
         })

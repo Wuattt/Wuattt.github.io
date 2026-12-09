@@ -4,9 +4,9 @@ const TICK_RATE = 60;
 export const MAP_HEIGHT = 600;
 export const MAP_WIDTH = 1200;
 
-export const TICK_INTERVAL = 1000 / TICK_RATE; 
+export const TICK_INTERVAL = 1000 / TICK_RATE;
+export const UPDATE_INTERVAL = 1000;
 export const BROADCAST_INTERVAL = 1000 / TICK_RATE;
-export const CRUISER_BROADCAST_INTERVAL = 500;
 
 export const sleep = (ms) => {
     return new Promise(resolve => setTimeout(resolve, ms));

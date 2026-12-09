@@ -1,10 +1,10 @@
 let entities = new Map;
 
 export function entitiesSet (entity) {
-    entities.set(entity.id, entity);
+    return entities.set(entity.id, entity);
 }
 export function entitiesDelete (entity) {
-    entities.delete(entity.id);
+    return entities.delete(entity.id);
 }
 export function entitiesGet () {
     return entities.values();
