@@ -15,6 +15,7 @@ import { normalizeDeg } from '../shared/constants.js'
 const app = express();
 const server = createServer(app);
 export const io = new Server(server);
+let roundTime = 0;
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -24,7 +25,15 @@ app.get('/', (req, res) => {
     res.sendFile(join(__dirname, 'public', 'index.html'))
 })
 
+
+const startRoundTimer = () => setInterval(() => {
+    roundTime++;
+}, 1000)
+
 io.on('connection', (socket) => {
+    socket.on('timeRequest', () => {
+        io.emit('timeResponse', roundTime);
+    })
     const playerId = playersAdd(socket.id);
     io.emit('connected', socket.id);
     socket.emit('setPlayerId', playerId);
@@ -158,6 +167,7 @@ const init = () => {
     SET_TICK_INTERVAL();
     dragon = new Battlecruiser(450, 322, 90);
     cyclops = new Battlecruiser(650, 322, 270);
+    startRoundTimer();
 }
 init();
 

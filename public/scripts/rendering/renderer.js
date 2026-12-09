@@ -23,7 +23,6 @@ let controlledEntity = null;
 
 const updateStatus = () => {
     if (controlledEntity) {
-        console.log('dragon energy: ' + controlledEntity.energy);
         hull.innerHTML = `Hull: ${controlledEntity.health}`;
         shield.innerHTML = `Shield: ${controlledEntity.shieldEnergyStored} GW`;
         /*
@@ -69,7 +68,6 @@ export const startRendering = async () => {
     setInterval(() => {
         clearMap();
         controlledEntity = entitiesFind(controlledEntityGet().id);
-        console.log(controlledEntity);
         entitiesGet().forEach((entity) => {
             render(entity);
         })
