@@ -31,9 +31,6 @@ const startRoundTimer = () => setInterval(() => {
 }, 1000)
 
 io.on('connection', (socket) => {
-    socket.on('timeRequest', () => {
-        io.emit('timeResponse', roundTime);
-    })
     const playerId = playersAdd(socket.id);
     io.emit('connected', socket.id);
     socket.emit('setPlayerId', playerId);
@@ -53,6 +50,9 @@ io.on('connection', (socket) => {
             occupiedCruiser.player = null;
         }
         io.emit('disconnected', socket.id, reason);
+    })
+    socket.on('timeRequest', () => {
+        io.emit('timeResponse', roundTime);
     })
     socket.on('chatmessage', (input) => {
         socket.broadcast.emit('chatmessage', input);
