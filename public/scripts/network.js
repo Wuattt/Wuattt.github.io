@@ -47,11 +47,19 @@ const unpackCruisersState = (buffer) => {
 }
 
 let isFirstTime = true;
-socket.on('updateServerState', (entities, cruisersState) => {
+socket.on('updateServerState', (entities) => {
     setEntities(unpackEntitiesState(entities));
+});
+socket.on('updateCruiserEnergy', (cruisersState) => {
     applyCruisersState(unpackCruisersState(cruisersState));
     if (isFirstTime) {
         markFirstStateReceived();
         isFirstTime = false;
     }
+});
+socket.on('updateCruiserSetup', () => {
+
+});
+socket.on('updateCruiserDraw', () => {
+
 });

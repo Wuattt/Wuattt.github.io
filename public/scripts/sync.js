@@ -1,8 +1,8 @@
-import { entitiesSet, entitiesDelete, entitiesGet, cruiserStateSet } from './gamestate_variables.js'
+import { entitiesAdd, entitiesDelete, entitiesGet, cruiserStateSet } from './gamestate_variables.js'
 
 export const setEntities = (state) => {
     for (const entity of state) {
-        entitiesSet(entity);
+        entitiesAdd(entity);
     }
 }
 export const applyCruisersState = (state) => {

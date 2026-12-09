@@ -1,5 +1,5 @@
 //work in progress
-import {BROADCAST_INTERVAL} from '../shared/constants.js';
+import {BROADCAST_INTERVAL, CRUISER_BROADCAST_INTERVAL} from '../shared/constants.js';
 import { io } from './server.js'
 import {ENTITY_TYPE, BYTES_PER_ENTITY, BYTES_PER_CRUISER} from '../shared/network_protocol.js'
 import {cruisersGet, entitiesListGet} from './global_variables.js';
@@ -12,8 +12,11 @@ export const SET_BROADCAST_INTERVAL = () => {
     cruisersTimeloop ? clearInterval(cruisersTimeloop) : 0;
     io.on('connection', (socket) => {
         entitiesTimeloop = setInterval(() => {
-            socket.emit('updateServerState', packEntitiesState(Array.from(entitiesListGet())), packCruiserState(cruisersGet()));
+            socket.emit('updateServerState', packEntitiesState(Array.from(entitiesListGet())));
         }, (BROADCAST_INTERVAL));
+        cruisersTimeloop = setInterval(() => {
+            socket.emit('updateCruiserEnergy', packCruiserEnergy(cruisersGet()));
+        }, (CRUISER_BROADCAST_INTERVAL));
     });
 }
 
@@ -35,7 +38,7 @@ const packEntitiesState = (entities) => {
 }
 //I want to broadcast every 0.5 seconds:
 //shields, lasers, capacitor,
-const packCruiserState = (cruisers) => {
+const packCruiserEnergy = (cruisers) => {
     const buffer = new ArrayBuffer(2 + cruisers.length * BYTES_PER_CRUISER);
     const view = new DataView(buffer);
 

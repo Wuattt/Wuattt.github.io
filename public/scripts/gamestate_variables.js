@@ -1,7 +1,15 @@
 let entities = new Map;
 
-export function entitiesSet (entity) {
-    return entities.set(entity.id, entity);
+export function entitiesAdd (iteratedEntity) {
+    let foundEntity = entitiesFind(iteratedEntity.id);
+    if (foundEntity) {
+        for (const property in iteratedEntity) {
+            foundEntity[property] = iteratedEntity[property];
+        }
+    } else {
+        entities.set(iteratedEntity.id, iteratedEntity);
+    }
+    return foundEntity;
 }
 export function entitiesDelete (entity) {
     return entities.delete(entity.id);
