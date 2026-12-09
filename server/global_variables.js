@@ -34,6 +34,10 @@ export function entitiesListGet () {
     return entitiesList;
 }
 
+export function cruisersGet () {
+    return Array.from(entitiesListGet()).filter(entity => entity.type === 'cruiser');
+}
+
 let cruiserPartsList = new Set;
 export function cruiserPartsListAdd (entity) {
     cruiserPartsList.add(entity);

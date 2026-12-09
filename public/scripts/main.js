@@ -1,5 +1,5 @@
 'use strict'
-import { startRendering } from '/scripts/rendering/renderer.js';
+import { startRendering } from './rendering/renderer.js';
 import {gameReady} from "./loading.js";
 //import { startRoundTimer } from '/scripts/clock.js'
 

@@ -6,7 +6,7 @@ import {createServer} from 'node:http';
 import {fileURLToPath} from 'node:url';
 import {dirname, join} from 'node:path';
 import {Server} from 'socket.io';
-import { setBROADCAST_INTERVAL } from './state_broadcast.js';
+import { SET_BROADCAST_INTERVAL } from './state_broadcast.js';
 import { setTICK_INTERVAL } from './game_loop.js'
 import { Battlecruiser } from './entities/cruiser.js'
 import { entitiesListGet, cruiserPartsListGet, playersAdd, playersDelete, playersGet, playersObjectGet } from './global_variables.js'
@@ -154,7 +154,7 @@ let dragon = null;
 let cyclops = null;
 
 const init = () => {
-    setBROADCAST_INTERVAL();
+    SET_BROADCAST_INTERVAL();
     setTICK_INTERVAL();
     dragon = new Battlecruiser(450, 322, 90);
     cyclops = new Battlecruiser(650, 322, 270);

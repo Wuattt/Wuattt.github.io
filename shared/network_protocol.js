@@ -12,5 +12,10 @@ export const BYTES_PER_ENTITY =
 4 + // x (Float32)
 4 + // y (Float32)
 2 + // deg (Int16)
-1; // hp (Uint8)
+1;  // hp (Uint8)
 // total 16 bytes per entity
+export const BYTES_PER_CRUISER =
+4 + // id (Uint32)
+4 + // shieldEnergyStored (Uint32)
+4 + // lasersEnergyStored (Uint32)
+4;  // energy (Uint32)

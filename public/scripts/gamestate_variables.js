@@ -1,4 +1,5 @@
 let entities = new Map;
+
 export function entitiesSet (entity) {
     entities.set(entity.id, entity);
 }
@@ -10,6 +11,9 @@ export function entitiesGet () {
 }
 export function entitiesFind (id) {
     return entities.get(id);
+}
+export function cruiserStateSet (cruiserId, property, value) {
+    return entitiesFind(cruiserId)[property] = value;
 }
 
 let controlledEntity = null;

@@ -22,8 +22,8 @@ export class Entity {
         // this.sprite = new Image();
         // this.sprite.src = './Images/Sprites/missing-sprite.png';
         this.isCruiser = false;
-        this.maxHealth = 100000;
-        this.health = 100000;
+        this.maxHealth = 100;
+        this.health = 100;
         this.isDead = false;
     }
     updateCoordinates () {

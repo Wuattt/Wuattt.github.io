@@ -1,14 +1,14 @@
-//here should be network optimisation
+//here should be network optimization
 import { socket } from './multiplayer.js';
-import { ENTITY_TYPE, BYTES_PER_ENTITY } from '../shared/network_protocol.js'
-import { applyServerState } from './sync.js'
+import { ENTITY_TYPE, BYTES_PER_ENTITY, BYTES_PER_CRUISER } from '../../shared/network_protocol.js'
+import {applyCruisersState, applyServerState} from './sync.js'
 import {markFirstStateReceived} from "./loading.js";
 
 const TYPE_NAMES = Object.fromEntries(
     Object.entries(ENTITY_TYPE).map(([name, id]) => [id, name.toLowerCase()])
 );
 
-const unpackState = (buffer) => {
+const unpackEntitiesState = (buffer) => {
     const view = new DataView(buffer);
     const count = view.getUint16(0);
     const entities = [];
@@ -27,11 +27,33 @@ const unpackState = (buffer) => {
     }
     return entities;
 }
+
+const unpackCruisersState = (buffer) => {
+    const view = new DataView(buffer);
+    const count = view.getUint16(0);
+    const cruisers = [];
+    let offset = 2;
+
+    for (let i = 0; i < count; i++) {
+        cruisers.push({
+            id: view.getUint32(offset),
+            shield: view.getUint32(offset + 4),
+            lasersEnergyStored: view.getUint32(offset + 8),
+            energy: view.getUint32(offset + 12)
+        });
+        offset += BYTES_PER_CRUISER;
+    }
+    return cruisers;
+}
+
 let isFirstTime = true;
-socket.on('updateState', (buffer) => {
-    applyServerState(unpackState(buffer));
+socket.on('updateEntitiesState', (buffer) => {
+    applyServerState(unpackEntitiesState(buffer));
+});
+socket.on('updateCruisersState', (buffer) => {
+    applyCruisersState(unpackCruisersState(buffer));
     if (isFirstTime) {
         markFirstStateReceived();
         isFirstTime = false;
     }
-});
+})

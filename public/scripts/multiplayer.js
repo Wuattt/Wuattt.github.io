@@ -21,8 +21,6 @@ socket.on('connected', (socket) => {
     input.before(message);
 })
 socket.on('giveControl', async (playerId, entityId) => {
-    //TODO: instead of sleep() there should be a "loading"
-    // function that says "the game is ready to setup"
     await FirstStateReceived;
     controlledEntitySet(entitiesFind(entityId));
 });
