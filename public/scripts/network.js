@@ -1,6 +1,6 @@
 //here should be network optimization
 import { socket } from './multiplayer.js';
-import { ENTITY_TYPE, BYTES_PER_ENTITY, BYTES_PER_CRUISER } from '../../shared/network_protocol.js'
+import { ENTITY_TYPE, BYTES_PER_ENTITY, BYTES_PER_CRUISER_ENERGY } from '../../shared/network_protocol.js'
 import {applyCruisersState, setEntities} from './sync.js'
 import {markFirstStateReceived} from "./loading.js";
 
@@ -41,7 +41,7 @@ const unpackCruisersState = (buffer) => {
             lasersEnergyStored: view.getUint32(offset + 8),
             energy: view.getUint32(offset + 12)
         });
-        offset += BYTES_PER_CRUISER;
+        offset += BYTES_PER_CRUISER_ENERGY;
     }
     return cruisers;
 }
@@ -58,8 +58,5 @@ socket.on('updateCruiserEnergy', (cruisersState) => {
     }
 });
 socket.on('updateCruiserSetup', () => {
-
-});
-socket.on('updateCruiserDraw', () => {
 
 });

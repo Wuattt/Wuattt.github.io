@@ -12,3 +12,6 @@ export const applyCruisersState = (state) => {
         cruiserStateSet(cruiser.id, 'energy', cruiser.energy);
     }
 }
+export const applyCruiserSetup = (state) => {
+
+}
