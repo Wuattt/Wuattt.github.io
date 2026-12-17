@@ -1,7 +1,12 @@
 //here should be network optimization
 import { socket } from './multiplayer.js';
-import { ENTITY_TYPE, BYTES_PER_ENTITY, BYTES_PER_CRUISER_ENERGY } from '../../shared/network_protocol.js'
-import {applyCruisersState, setEntities} from './sync.js'
+import {
+    ENTITY_TYPE,
+    BYTES_PER_ENTITY,
+    BYTES_PER_CRUISER_ENERGY,
+    BYTES_PER_CRUISER_SETUP
+} from '../../shared/network_protocol.js'
+import {applyCruisersState, applyCruisersSetup, setEntities} from './sync.js'
 import {markFirstStateReceived} from "./loading.js";
 
 const TYPE_NAMES = Object.fromEntries(
@@ -46,6 +51,29 @@ const unpackCruisersState = (buffer) => {
     return cruisers;
 }
 
+const unpackCruisersSetup = (buffer) => {
+    const view = new DataView(buffer);
+    const count = view.getUint16(0);
+    const cruisers = [];
+    let offset = 2;
+
+    for (let i = 0; i < count; i++) {
+        cruisers.push({
+            id: view.getUint32(offset),
+            shieldEnergyAllocated: view.getUint16(offset + 4),
+            shieldEnergyDraw: view.getUint16(offset + 6),
+            lasersEnergyAllocated: view.getUint16(offset + 8),
+            lasersEnergyDraw: view.getUint16(offset + 10),
+            engineEnergyAllocated: view.getUint16(offset + 12),
+            engineEnergyDraw: view.getUint16(offset + 14),
+            speed: view.getUint16(offset + 16),
+            generatorStrength: view.getUint16(offset + 18),
+        });
+        offset += BYTES_PER_CRUISER_SETUP;
+    }
+    return cruisers;
+}
+
 let isFirstTime = true;
 socket.on('updateServerState', (entities) => {
     setEntities(unpackEntitiesState(entities));
@@ -57,6 +85,6 @@ socket.on('updateCruiserEnergy', (cruisersState) => {
         isFirstTime = false;
     }
 });
-socket.on('updateCruiserSetup', () => {
-
+socket.on('updateCruiserSetup', (cruisersSetup) => {
+    applyCruisersSetup(unpackCruisersSetup(cruisersSetup));
 });

@@ -37,6 +37,11 @@ $(document).on("keydown", async function (event) {
     // whichKeyPressed(event.which);
     if (!controlledEntity) return;
     switch (event.which) {
+        case 219: // [ key for testing
+            if (controlledEntity && isConsoleOpen == false) {
+                console.log(controlledEntity);
+            }
+            break;
         case 87: // w key
             if (controlledEntity && isConsoleOpen == false && wKeyPressed != true) {
                 wKeyPressed = true;
