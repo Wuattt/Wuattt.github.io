@@ -24,7 +24,7 @@ export const SET_BROADCAST_INTERVAL = () => {
             socket.emit('updateCruiserSetup', packCruiserSetup(cruisersGet()));
         }, (CRUISER_BROADCAST_INTERVAL));
         socket.on('updateCruiserSetupRequest', () => {
-            socket.emit('updateCruiserSetup', packCruiserSetup(cruisersGet()));
+            socket.emit('updateCruiserSetupResponse', packCruiserSetup(cruisersGet()));
         });
     });
 }

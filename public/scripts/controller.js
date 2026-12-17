@@ -164,6 +164,7 @@ $(document).on("keyup", function (event) {
             if (controlledEntity) {
                 socket.emit('engineBoostOff', controlledEntity.id, player);
             }
+            socket.emit('updateCruiserSetupRequest');
             break;
         case 84: // t key
             if (isConsoleOpen == true) {

@@ -88,3 +88,6 @@ socket.on('updateCruiserEnergy', (cruisersState) => {
 socket.on('updateCruiserSetup', (cruisersSetup) => {
     applyCruisersSetup(unpackCruisersSetup(cruisersSetup));
 });
+socket.on('updateCruiserSetupResponse', (cruisersSetup) => {
+    applyCruisersSetup(unpackCruisersSetup(cruisersSetup));
+});
