@@ -46,12 +46,14 @@ $(document).on("keydown", async function (event) {
             if (controlledEntity && isConsoleOpen == false && wKeyPressed != true) {
                 wKeyPressed = true;
                 socket.emit('accelerate', controlledEntity.id, player);
+                socket.emit('updateCruiserSetupRequest');
             }
             break;
         case 83: // s key
             if (controlledEntity && isConsoleOpen == false && sKeyPressed != true) {
                 sKeyPressed = true;
                 socket.emit('decelerate', controlledEntity.id, player);
+                socket.emit('updateCruiserSetupRequest');
             }
             break;
         case 65: // a key
@@ -82,6 +84,7 @@ $(document).on("keydown", async function (event) {
             if (controlledEntity && isConsoleOpen == false && shiftKeyPressed != true) {
                 shiftKeyPressed = true;
                 socket.emit('engineBoostOn', controlledEntity.id, player);
+                socket.emit('updateCruiserSetupRequest');
             }
             break;
         case 193: // ` key
@@ -104,6 +107,7 @@ $(document).on("keydown", async function (event) {
                 control_panel.style.display = 'block';
                 isControlPanelOpen = true;
             }
+            socket.emit('updateCruiserSetupRequest');
             break;
         case 84: // t key
             if (isConsoleOpen == false) {
