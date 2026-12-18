@@ -144,12 +144,16 @@ $(document).on("keyup", function (event) {
             sKeyPressed = false;
             break;
         case 65:
-            aKeyPressed = false;
-            socket.emit('rotateLeftStop', controlledEntity.id, player);
+            if (controlledEntity && isConsoleOpen === false && aKeyPressed !== false) {
+                aKeyPressed = false;
+                socket.emit('rotateLeftStop', controlledEntity.id, player);
+            }
             break;
         case 68:
-            dKeyPressed = false;
-            socket.emit('rotateRightStop', controlledEntity.id, player);
+            if (controlledEntity && isConsoleOpen === false && dKeyPressed !== false) {
+                dKeyPressed = false;
+                socket.emit('rotateRightStop', controlledEntity.id, player);
+            }
             break;
         case 81:
             qKeyPressed = false;
