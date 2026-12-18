@@ -16,6 +16,7 @@ export const applyCruisersSetup = (state) => {
     for (const cruiser of state) {
         cruiserStateSet(cruiser.id, 'shieldEnergyAllocated', cruiser.shieldEnergyAllocated);
         cruiserStateSet(cruiser.id, 'shieldEnergyDraw', cruiser.shieldEnergyDraw);
+        cruiserStateSet(cruiser.id, 'shieldEnergyMax', cruiser.shieldEnergyMax);
         cruiserStateSet(cruiser.id, 'lasersEnergyAllocated', cruiser.lasersEnergyAllocated);
         cruiserStateSet(cruiser.id, 'lasersEnergyDraw', cruiser.lasersEnergyDraw);
         cruiserStateSet(cruiser.id, 'engineEnergyAllocated', cruiser.engineEnergyAllocated);

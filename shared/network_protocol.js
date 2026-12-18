@@ -27,6 +27,7 @@ export const BYTES_PER_CRUISER_SETUP =
     4 + // id (Uint32)
     2 + // shieldEnergyAllocated (Uint16)
     2 + // shieldEnergyDraw (Uint16)
+    4 + // shieldEnergyMax (Uint32)
     2 + // lasersEnergyAllocated (Uint16)
     2 + // lasersEnergyDraw (Uint16)
     2 + // engineEnergyAllocated (Uint16)

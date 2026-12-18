@@ -1,14 +1,16 @@
 export const SPRITES = {
     cruiser: loadSprite('/Images/Sprites/battlecruiser.png'),
     laser: loadSprite('/Images/Sprites/laser.png'),
-    thruster_min_speed: loadSprite('/Images/Sprites/thruster_min_speed.png'),
-    thruster_max_speed: loadSprite('/Images/Sprites/thruster_max_speed.png'),
+    thruster_booster: loadSprite('/Images/Sprites/thruster_booster.png'),
+    thruster_main: loadSprite('/Images/Sprites/thruster_main.png'),
+    shield: loadSprite('/Images/Sprites/shield.png'),
 }
 export const VISUALS = {
     cruiser: {width: 81, height: 118},
     laser: {width: 80, height: 80},
-    thruster_min_speed: {width: 80, height: 80},
-    thruster_max_speed: {width: 80, height: 80}
+    thruster_booster: {width: 80, height: 80},
+    thruster_main: {width: 80, height: 80},
+    shield: {width: 135, height: 135}
 }
 
 function loadSprite(src) {

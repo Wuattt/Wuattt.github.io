@@ -73,6 +73,7 @@ const packCruiserSetup = (cruisers) => {
         view.setUint32(offset, cruiser.id); offset += 4;
         view.setUint16(offset, cruiser.shieldEnergyAllocated); offset += 2;
         view.setUint16(offset, cruiser.shieldEnergyDraw); offset += 2;
+        view.setUint32(offset, cruiser.shieldEnergyMax); offset += 4;
         view.setUint16(offset, cruiser.lasersEnergyAllocated); offset += 2;
         view.setUint16(offset, cruiser.lasersEnergyDraw); offset += 2;
         view.setUint16(offset, cruiser.engineEnergyAllocated); offset += 2;

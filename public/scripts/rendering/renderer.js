@@ -55,41 +55,37 @@ const render = (entity, offsetX, offsetY) => {
     mapCtx.translate(entity.x, entity.y);
     mapCtx.rotate(inRad(entity.deg));
     mapCtx.drawImage(sprite, -visual.width / 2, -visual.height / 2, visual.width, visual.height);
-    mapCtx.restore();
     switch(entity.type) {
         case 'cruiser':
             if (entity.speed > 0) {
                 let height;
                 let width;
-                console.log(entity.isSpeedBoostOn);
                 if(entity.isSpeedBoostOn === 1) {
-                    beingRendered = 'thruster_min_speed';
+                    beingRendered = 'thruster_booster';
                     sprite = SPRITES[beingRendered];
                     visual = VISUALS[beingRendered];
                     height = visual.height * (entity.speed * 2 / MAX_SPEED);
                     width = visual.width + visual.width * entity.speed * 2 / MAX_SPEED;
-                    mapCtx.save();
-                    mapCtx.translate(entity.x, entity.y);
-                    mapCtx.rotate(inRad(entity.deg));
-                    console.log(entity.speed)
                     mapCtx.drawImage(sprite, -width / 2, VISUALS['cruiser'].height / 2 - (height * 0.2), width, height);
-                    mapCtx.restore();
                 }
-                beingRendered = 'thruster_max_speed';
+                beingRendered = 'thruster_main';
                 sprite = SPRITES[beingRendered];
                 visual = VISUALS[beingRendered];
                 height = visual.height * (entity.speed / MAX_SPEED) * 0.75;
                 width = visual.width - visual.width * entity.speed / (MAX_SPEED * 2);
-                mapCtx.save();
-                mapCtx.translate(entity.x, entity.y);
-                mapCtx.rotate(inRad(entity.deg));
                 mapCtx.globalAlpha = entity.speed / MAX_SPEED;
                 mapCtx.drawImage(sprite, -width / 2, VISUALS['cruiser'].height / 2 - (height * 0.2), width, height);
                 mapCtx.globalAlpha = 1;
-                mapCtx.restore();
             }
+            beingRendered = 'shield';
+            sprite = SPRITES[beingRendered];
+            visual = VISUALS[beingRendered];
+            mapCtx.globalAlpha = entity.shieldEnergyStored / entity.shieldEnergyMax;
+            mapCtx.drawImage(sprite, -visual.width / 2, -visual.height / 2, visual.width, visual.height);
+            mapCtx.globalAlpha = 1;
             break;
     }
+    mapCtx.restore();
     /* mapCtx.beginPath();
     mapCtx.arc(entity.x, entity.y, 3, 0, 2 * Math.PI); // exact coordinates for testing
     mapCtx.closePath();

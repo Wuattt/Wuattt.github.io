@@ -62,13 +62,14 @@ const unpackCruisersSetup = (buffer) => {
             id: view.getUint32(offset),
             shieldEnergyAllocated: view.getUint16(offset + 4),
             shieldEnergyDraw: view.getUint16(offset + 6),
-            lasersEnergyAllocated: view.getUint16(offset + 8),
-            lasersEnergyDraw: view.getUint16(offset + 10),
-            engineEnergyAllocated: view.getUint16(offset + 12),
-            engineEnergyDraw: view.getUint16(offset + 14),
-            speed: view.getUint16(offset + 16),
-            generatorStrength: view.getUint16(offset + 18),
-            isSpeedBoostOn: view.getUint8(offset + 20),
+            shieldEnergyMax: view.getUint32(offset + 8),
+            lasersEnergyAllocated: view.getUint16(offset + 12),
+            lasersEnergyDraw: view.getUint16(offset + 14),
+            engineEnergyAllocated: view.getUint16(offset + 16),
+            engineEnergyDraw: view.getUint16(offset + 18),
+            speed: view.getUint16(offset + 20),
+            generatorStrength: view.getUint16(offset + 22),
+            isSpeedBoostOn: view.getUint8(offset + 24),
         });
         offset += BYTES_PER_CRUISER_SETUP;
     }
