@@ -42,6 +42,13 @@ $(document).on("keydown", async function (event) {
                 console.log(controlledEntity);
             }
             break;
+        case 221: // ] key (cheats)
+            if (controlledEntity && isConsoleOpen === false) {
+                controlledEntity.energy = controlledEntity.maxEnergy;
+                controlledEntity.health = controlledEntity.maxHealth;
+                controlledEntity.shieldEnergyStored = controlledEntity.shieldCapacity;
+            }
+            break;
         case 87: // w key
             if (controlledEntity && isConsoleOpen === false && wKeyPressed !== true) {
                 wKeyPressed = true;
@@ -90,13 +97,6 @@ $(document).on("keydown", async function (event) {
         case 193: // ` key
             if (isConsoleOpen === false) {
                 // TODO: change view from outside view to inside
-            }
-            break;
-        case 221: // ] key (cheats)
-            if (controlledEntity && isConsoleOpen === false) {
-                controlledEntity.energy = controlledEntity.maxEnergy;
-                controlledEntity.health = controlledEntity.maxHealth;
-                controlledEntity.shieldEnergyStored = controlledEntity.shieldCapacity;
             }
             break;
         case 32: // space key

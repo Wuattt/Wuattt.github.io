@@ -5,6 +5,7 @@ import { entitiesFind } from './gamestate_variables.js'
 import {controlledEntitySet, controlledEntityGet} from "./gamestate_variables.js";
 import {sleep, TICK_INTERVAL} from "../../shared/constants.js";
 import {gameReady, markConnected, FirstStateReceived} from "./loading.js";
+import {updateTimer} from "./clock.js";
 
 let playerId = null;
 const setPlayerId = (passedPlayerId) => playerId = passedPlayerId;
@@ -20,6 +21,10 @@ socket.on('connected', (socket) => {
     }, 2000);
     input.before(message);
 })
+socket.on('updateRoundTime', (serverTime) => {
+    console.log(serverTime);
+    updateTimer(serverTime);
+});
 socket.on('giveControl', async (playerId, entityId) => {
     await FirstStateReceived;
     controlledEntitySet(entitiesFind(entityId));

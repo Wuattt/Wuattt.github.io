@@ -28,6 +28,7 @@ app.get('/', (req, res) => {
 
 const startRoundTimer = () => setInterval(() => {
     roundTime++;
+    io.emit('updateRoundTime', roundTime);
 }, 1000)
 
 io.on('connection', (socket) => {
@@ -50,9 +51,6 @@ io.on('connection', (socket) => {
             occupiedCruiser.player = null;
         }
         io.emit('disconnected', socket.id, reason);
-    })
-    socket.on('timeRequest', () => {
-        io.emit('timeResponse', roundTime);
     })
     socket.on('chatmessage', (input) => {
         socket.broadcast.emit('chatmessage', input);
