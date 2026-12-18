@@ -47,6 +47,7 @@ export class Battlecruiser extends Entity {
         this.speed = this.acceleration * ((this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax)) + (this.isSpeedBoostOn * this.speedBoost));
         this.maxSpeed = this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax);
         this.moveForwardLoop();
+        this.rotateLoop();
     }
     generateEnergy() {
         let generatedEnergy = this.generatorStrength;

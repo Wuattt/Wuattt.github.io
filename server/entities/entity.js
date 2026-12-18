@@ -133,21 +133,9 @@ export class Entity {
         }
         
     }
-    async rotateLeft () {
+    async rotateLoop () {
         while (true) {
-            if (this.momentumRotation >= 0) {
-                break
-            }
-            this.deg = normalizeDeg(this.deg - this.rotationSpeed);
-            await sleep (10);
-        }
-    }
-    async rotateRight () {
-        while (true) {
-            if (this.momentumRotation <= 0) {
-                break
-            }
-            this.deg = normalizeDeg(this.deg + this.rotationSpeed)
+            this.deg = normalizeDeg(this.deg + this.momentumRotation);
             await sleep (10);
         }
     }

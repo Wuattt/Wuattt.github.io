@@ -38,69 +38,69 @@ $(document).on("keydown", async function (event) {
     if (!controlledEntity) return;
     switch (event.which) {
         case 219: // [ key for testing
-            if (controlledEntity && isConsoleOpen == false) {
+            if (controlledEntity && isConsoleOpen === false) {
                 console.log(controlledEntity);
             }
             break;
         case 87: // w key
-            if (controlledEntity && isConsoleOpen == false && wKeyPressed != true) {
+            if (controlledEntity && isConsoleOpen === false && wKeyPressed !== true) {
                 wKeyPressed = true;
                 socket.emit('accelerate', controlledEntity.id, player);
                 socket.emit('updateCruiserSetupRequest');
             }
             break;
         case 83: // s key
-            if (controlledEntity && isConsoleOpen == false && sKeyPressed != true) {
+            if (controlledEntity && isConsoleOpen === false && sKeyPressed !== true) {
                 sKeyPressed = true;
                 socket.emit('decelerate', controlledEntity.id, player);
                 socket.emit('updateCruiserSetupRequest');
             }
             break;
         case 65: // a key
-            if (controlledEntity && isConsoleOpen == false && aKeyPressed != true) {
+            if (controlledEntity && isConsoleOpen === false && aKeyPressed !== true) {
                 aKeyPressed = true;
                 socket.emit('rotateLeft', controlledEntity.id, player)
             }
             break;
         case 68: // d key
-            if (controlledEntity && isConsoleOpen == false && dKeyPressed != true) {
+            if (controlledEntity && isConsoleOpen === false && dKeyPressed !== true) {
                 dKeyPressed = true;
                 socket.emit('rotateRight', controlledEntity.id, player)
             }
             break;
         case 81: // q key
-            if (controlledEntity && isConsoleOpen == false && qKeyPressed != true) {
+            if (controlledEntity && isConsoleOpen === false && qKeyPressed !== true) {
                 qKeyPressed = true;
                 socket.emit('strafeLeft', controlledEntity.id, player);
             }
             break;
         case 69: // e key
-            if (controlledEntity && isConsoleOpen == false && eKeyPressed != true) {
+            if (controlledEntity && isConsoleOpen === false && eKeyPressed !== true) {
                 eKeyPressed = true;
                 socket.emit('strafeRight', controlledEntity.id, player);
             }
             break;
         case 16: // shift key
-            if (controlledEntity && isConsoleOpen == false && shiftKeyPressed != true) {
+            if (controlledEntity && isConsoleOpen === false && shiftKeyPressed !== true) {
                 shiftKeyPressed = true;
                 socket.emit('engineBoostOn', controlledEntity.id, player);
                 socket.emit('updateCruiserSetupRequest');
             }
             break;
         case 193: // ` key
-            if (isConsoleOpen == false) {
+            if (isConsoleOpen === false) {
                 // TODO: change view from outside view to inside
             }
             break;
         case 221: // ] key (cheats)
-            if (controlledEntity && isConsoleOpen == false) {
+            if (controlledEntity && isConsoleOpen === false) {
                 controlledEntity.energy = controlledEntity.maxEnergy;
                 controlledEntity.health = controlledEntity.maxHealth;
                 controlledEntity.shieldEnergyStored = controlledEntity.shieldCapacity;
             }
             break;
         case 32: // space key
-            if (controlledEntity && isConsoleOpen == false && isControlPanelOpen) {
+            if (controlledEntity && isConsoleOpen === false && isControlPanelOpen) {
                 control_panel.style.display = 'none';
                 isControlPanelOpen = false;
             } else {
@@ -110,23 +110,23 @@ $(document).on("keydown", async function (event) {
             socket.emit('updateCruiserSetupRequest');
             break;
         case 84: // t key
-            if (isConsoleOpen == false) {
+            if (isConsoleOpen === false) {
                 openConsole();
             }
             break;
         case 13: // enter key
-            if (isConsoleOpen == false) {
+            if (isConsoleOpen === false) {
                 openConsole();
             }
             break;
         case 191: // '/' key
-            if (isConsoleOpen == false) {
+            if (isConsoleOpen === false) {
                 openConsole();
                 $('#console input')[0].value = '/';
             }
             break;
         case 27: // esc key
-            if (isConsoleOpen == true) {
+            if (isConsoleOpen === true) {
                 closeConsole();
             }
             break;
@@ -167,17 +167,17 @@ $(document).on("keyup", function (event) {
             socket.emit('updateCruiserSetupRequest');
             break;
         case 84: // t key
-            if (isConsoleOpen == true) {
+            if (isConsoleOpen === true) {
                 $('#console input').focus();
             }
             break;
         case 13: // enter key
-            if (isConsoleOpen == true) {
+            if (isConsoleOpen === true) {
                 $('#console input').focus();
             }
             break;
         case 191: // '/' key
-            if (isConsoleOpen == true) {
+            if (isConsoleOpen === true) {
                 $('#console input').focus();
             }
             break;

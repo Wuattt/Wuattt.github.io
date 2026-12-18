@@ -81,27 +81,25 @@ io.on('connection', (socket) => {
         socket.on('rotateLeft', (entityID, player) => {
             let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
             if (entity) {
-                entity.momentumRotation = -entity.rotationSpeed;
-                entity.rotateLeft();
-            }
-        });
-        socket.on('rotateLeftStop', (entityID, player) => {
-            let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
-            if (entity) {
-                entity.momentumRotation = 0;
+                entity.momentumRotation -= entity.rotationSpeed;
             }
         });
         socket.on('rotateRight', (entityID, player) => {
             let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
             if (entity) {
-                entity.momentumRotation = entity.rotationSpeed;
-                entity.rotateRight();
+                entity.momentumRotation += entity.rotationSpeed;
             }
         });
         socket.on('rotateRightStop', (entityID, player) => {
             let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
             if (entity) {
-                entity.momentumRotation = 0;
+                entity.momentumRotation -= entity.rotationSpeed;
+            }
+        });
+        socket.on('rotateLeftStop', (entityID, player) => {
+            let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
+            if (entity) {
+                entity.momentumRotation += entity.rotationSpeed;
             }
         });
         socket.on('strafeLeft', (entityID, player) => {
