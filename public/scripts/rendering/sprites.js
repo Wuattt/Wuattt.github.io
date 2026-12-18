@@ -4,9 +4,11 @@ export const SPRITES = {
     thruster_min_speed: loadSprite('/Images/Sprites/thruster_min_speed.png'),
     thruster_max_speed: loadSprite('/Images/Sprites/thruster_max_speed.png'),
 }
-export const ENTITY_VISUALS = {
+export const VISUALS = {
     cruiser: {width: 81, height: 118},
-    laser: {width: 80, height: 80}
+    laser: {width: 80, height: 80},
+    thruster_min_speed: {width: 80, height: 80},
+    thruster_max_speed: {width: 80, height: 80}
 }
 
 function loadSprite(src) {

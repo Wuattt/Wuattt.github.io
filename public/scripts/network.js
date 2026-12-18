@@ -68,6 +68,7 @@ const unpackCruisersSetup = (buffer) => {
             engineEnergyDraw: view.getUint16(offset + 14),
             speed: view.getUint16(offset + 16),
             generatorStrength: view.getUint16(offset + 18),
+            isSpeedBoostOn: view.getUint8(offset + 20),
         });
         offset += BYTES_PER_CRUISER_SETUP;
     }

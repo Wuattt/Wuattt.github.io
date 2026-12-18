@@ -22,5 +22,6 @@ export const applyCruisersSetup = (state) => {
         cruiserStateSet(cruiser.id, 'engineEnergyDraw', cruiser.engineEnergyDraw);
         cruiserStateSet(cruiser.id, 'speed', cruiser.speed);
         cruiserStateSet(cruiser.id, 'generatorStrength', cruiser.generatorStrength);
+        cruiserStateSet(cruiser.id, 'isSpeedBoostOn', cruiser.isSpeedBoostOn);
     }
 }

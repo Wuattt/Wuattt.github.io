@@ -79,6 +79,7 @@ const packCruiserSetup = (cruisers) => {
         view.setUint16(offset, cruiser.engineEnergyDraw); offset += 2;
         view.setUint16(offset, cruiser.speed); offset += 2;
         view.setUint16(offset, cruiser.generatorStrength); offset += 2;
+        view.setUint8(offset, cruiser.isSpeedBoostOn); offset += 1;
     }
     return buffer;
 }

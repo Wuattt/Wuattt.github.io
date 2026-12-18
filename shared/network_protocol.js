@@ -32,4 +32,5 @@ export const BYTES_PER_CRUISER_SETUP =
     2 + // engineEnergyAllocated (Uint16)
     2 + // engineEnergyDraw (Uint16)
     2 + // speed (Uint16)
-    2; // generatorStrength (Uint16)
+    2 + // generatorStrength (Uint16)
+    1;  // isSpeedBoostOn (Uint8) I know it's an overkill for a boolean, but it's simpler code

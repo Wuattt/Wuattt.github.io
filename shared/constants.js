@@ -9,6 +9,8 @@ export const UPDATE_INTERVAL = 1000;
 export const BROADCAST_INTERVAL = 1000 / TICK_RATE;
 export const CRUISER_BROADCAST_INTERVAL = 500;
 
+export const MAX_SPEED = 10;
+
 export const sleep = (ms) => {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
