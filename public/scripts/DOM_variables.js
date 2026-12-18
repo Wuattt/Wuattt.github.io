@@ -22,7 +22,7 @@ export let engine_setup = document.getElementById('engine_setup');
 export let engine_draw = document.getElementById('engine_draw');
 export let generator = document.getElementById('generator');
 export let capacitor = document.getElementById('capacitor');
-export let energy_generation = document.getElementById('energy_generation');
+export let energy_balance = document.getElementById('energy_balance');
 
 export let control_panel = document.getElementById('control-panel');
 

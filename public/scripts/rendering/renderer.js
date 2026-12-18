@@ -9,7 +9,7 @@ import {
     lasers_setup,
     shield_setup,
     shield_draw,
-    lasers, engine_setup, lasers_draw, engine_draw, capacitor, energy_generation, generator
+    lasers, engine_setup, lasers_draw, engine_draw, capacitor, energy_balance, generator
 } from '../DOM_variables.js'
 import {entitiesGet, controlledEntityGet, entitiesFind} from '../gamestate_variables.js'
 import { SPRITES, ENTITY_VISUALS } from './sprites.js'
@@ -40,7 +40,7 @@ const updateStatus = () => {
         capacitor.innerHTML = `Capacitor: ${controlledEntity.energy} GW`;
 
         generator.innerHTML = `Generator: ${controlledEntity.generatorStrength} GW/s`;
-        energy_generation.innerHTML = `Energy generation: ${controlledEntity.generatorStrength - controlledEntity.lasersEnergyDraw - controlledEntity.shieldEnergyDraw - controlledEntity.engineEnergyDraw} GW/s`;
+        energy_balance.innerHTML = `Energy balance: ${controlledEntity.generatorStrength - controlledEntity.lasersEnergyDraw - controlledEntity.shieldEnergyDraw - controlledEntity.engineEnergyDraw} GW/s`;
     }
 
 }

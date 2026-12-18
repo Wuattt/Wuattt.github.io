@@ -48,11 +48,6 @@ export class Battlecruiser extends Entity {
         this.maxSpeed = this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax);
         this.moveForwardLoop();
     }
-    updateSpeed() {
-        this.maxSpeed = this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax);
-        this.speedBoost = this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax);
-        this.speed = this.acceleration * ((this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax)) + (this.isSpeedBoostOn * this.speedBoost));
-    }
     generateEnergy() {
         let generatedEnergy = this.generatorStrength;
         if (this.lasersEnergyStored < this.lasersEnergyMax) {
@@ -98,6 +93,11 @@ export class Battlecruiser extends Entity {
         this.lasersEnergyAllocated = 0;
         this.engineEnergyAllocated = 0;
         this.speed = this.baseSpeed * this.speedBoost * (this.engineEnergyAllocated / 100);
+    }
+    updateSpeed() {
+        this.maxSpeed = this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax);
+        this.speedBoost = this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax);
+        this.speed = this.acceleration * ((this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax)) + (this.isSpeedBoostOn * this.speedBoost));
     }
     boostSpeed() {
         if (this.energy != undefined && this.energy > 0) {
