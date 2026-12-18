@@ -22,7 +22,6 @@ socket.on('connected', (socket) => {
     input.before(message);
 })
 socket.on('updateRoundTime', (serverTime) => {
-    console.log(serverTime);
     updateTimer(serverTime);
 });
 socket.on('giveControl', async (playerId, entityId) => {
