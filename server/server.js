@@ -152,6 +152,12 @@ io.on('connection', (socket) => {
             cyclops.acceleration = 0;
             cyclops.updateSpeed();
         });
+        socket.on('cheat_heal', (entityID) => {
+            let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
+            entity.energy = entity.maxEnergy;
+            entity.health = entity.maxHealth;
+            entity.shieldEnergyStored = entity.shieldCapacity;
+        });
     }
 });
 

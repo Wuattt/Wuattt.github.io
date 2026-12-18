@@ -44,9 +44,7 @@ $(document).on("keydown", async function (event) {
             break;
         case 221: // ] key (cheats)
             if (controlledEntity && isConsoleOpen === false) {
-                controlledEntity.energy = controlledEntity.maxEnergy;
-                controlledEntity.health = controlledEntity.maxHealth;
-                controlledEntity.shieldEnergyStored = controlledEntity.shieldCapacity;
+                socket.emit('cheat_heal', controlledEntity.id);
             }
             break;
         case 87: // w key
