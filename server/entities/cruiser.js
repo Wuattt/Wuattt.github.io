@@ -2,7 +2,12 @@
 import { Laser } from './laser.js'
 import { Entity } from './entity.js'
 import { inDeg, inRad, sleep } from '../../shared/constants.js';
-import { cruiserPartsListGet, cruiserPartsListAdd, cruiserPartsListDelete } from '../global_variables.js';
+import {
+    cruiserPartsListGet,
+    cruiserPartsListAdd,
+    cruiserPartsListDelete,
+    entitiesListDelete
+} from '../global_variables.js';
 import { Cruiser__Part } from './cruiser__part.js'
 
 
@@ -117,7 +122,7 @@ export class Battlecruiser extends Entity {
         }
         new Laser(this.x, this.y, degree, this);
     }
-    kill() {
+    killEffects() {
         if (this.isDead) {
             return;
         }
@@ -144,18 +149,17 @@ export class Battlecruiser extends Entity {
         }, 2500); */
         setTimeout(() => {
             // this.sprite.src = './Images/Sprites/empty.png';
-            entitiesList.delete(this.bow);
-            entitiesList.delete(this.leftBow);
-            entitiesList.delete(this.rightBow);
-            entitiesList.delete(this.deck);
-            entitiesList.delete(this.aft);
-            entitiesList.delete(this.leftWing);
-            entitiesList.delete(this.rightWing);
-            entitiesList.delete(this);
+            entitiesListDelete(this.bow);
+            entitiesListDelete(this.leftBow);
+            entitiesListDelete(this.rightBow);
+            entitiesListDelete(this.deck);
+            entitiesListDelete(this.aft);
+            entitiesListDelete(this.leftWing);
+            entitiesListDelete(this.rightWing);
         }, 3000);
-        if (controlledEntity === this) {
+        /*if (getControlledEntity === this) {
             controlledEntity = null;
-        }
+        }*/
     }
 }
 class Shield extends Cruiser__Part {

@@ -31,7 +31,4 @@ export class Laser extends Entity {
         }
         this.kill();
     }
-    kill () {
-        entitiesListDelete(this);
-    }
 }

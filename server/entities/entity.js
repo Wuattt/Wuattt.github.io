@@ -1,6 +1,7 @@
 'use strict'
-import { entityIdCounterGet, entityIdCounterAdd, entitiesListAdd } from '../global_variables.js'
+import {entityIdCounterGet, entityIdCounterAdd, entitiesListAdd, entitiesListDelete} from '../global_variables.js'
 import {inDeg, inRad, sleep, normalizeDeg, MAP_WIDTH, MAP_HEIGHT} from '../../shared/constants.js';
+import {io} from "../server.js";
 
 
 export class Entity {
@@ -37,8 +38,15 @@ export class Entity {
             this.kill();
         }
     }
-    kill () {
-        
+    async kill () {
+        await this.killEffects();
+        if (this) {
+            entitiesListDelete(this);
+            io.emit('kill', this.id);
+        }
+    }
+    killEffects () {
+
     }
     generateEnergy () {
         

@@ -1,7 +1,7 @@
 'use strict'
 import { input } from './DOM_variables.js';
 export const socket = io();
-import { entitiesFind } from './gamestate_variables.js'
+import {entitiesDelete, entitiesFind} from './gamestate_variables.js'
 import {controlledEntitySet, controlledEntityGet} from "./gamestate_variables.js";
 import {sleep, TICK_INTERVAL} from "../../shared/constants.js";
 import {gameReady, markConnected, FirstStateReceived} from "./loading.js";
@@ -54,9 +54,7 @@ socket.on('chatmessage', (text) => {
     }, 2000);
     input.before(usedCommand);
 });
-socket.on('kill', (entityID) => {
-    let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
-    if (entity) {
-        entity.kill();
-    }
+socket.on('kill', (id) => {
+    entitiesDelete(id);
+    console.log(entitiesFind(id));
 });

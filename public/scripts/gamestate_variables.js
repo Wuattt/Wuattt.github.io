@@ -13,8 +13,8 @@ export function entitiesAdd (iteratedEntity) {
     lastCreatedEntitySet(iteratedEntity.id);
     return foundEntity;
 }
-export function entitiesDelete (entity) {
-    return entities.delete(entity.id);
+export function entitiesDelete (id) {
+    return entities.delete(id);
 }
 export function entitiesGet () {
     return entities.values();
