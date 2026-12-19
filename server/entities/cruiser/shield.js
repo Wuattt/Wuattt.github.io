@@ -19,25 +19,4 @@ export class Shield extends Cruiser__Part {
             this.size = 4;
         }
     }
-    collide(collidingEntity) {
-        if (collidingEntity.type === 'cruiser_part') {
-            if (collidingEntity instanceof Shield) {
-                collidingEntity.cruiser.shieldEnergyStored -= 1000;
-                collidingEntity.tryTurnOff();
-            } else {
-                collidingEntity.cruiser.health--;
-                collidingEntity.cruiser.tryKill();
-            }
-            if (this.cruiser.x > collidingEntity.cruiser.x) {
-                this.cruiser.x++;
-            } else {
-                this.cruiser.x--;
-            }
-            if (this.cruiser.y > collidingEntity.cruiser.y) {
-                this.cruiser.y++;
-            } else {
-                this.cruiser.y--;
-            }
-        }
-    }
 }

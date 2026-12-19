@@ -131,17 +131,6 @@ export class Entity {
             await sleep(10);
         }
     }
-    async decelerate () { // not used for now, reserved for smaller ships. maybe will delete later, because moveForwardLoop() can do the same function with negative speed.
-        while (true) {
-            if (this.momentumAlong >= 0) {
-                break
-            }
-            this.x -= this.speed * (Math.round(((Math.cos(inRad(this.deg) - Math.PI / 2 + Number.EPSILON) * 1000))) / 1000);
-            this.y -= this.speed * (Math.round(((Math.sin(inRad(this.deg) - Math.PI / 2 + Number.EPSILON) * 1000))) / 1000);
-            await sleep(10);
-        }
-        
-    }
     async rotateLoop () {
         while (true) {
             this.deg = normalizeDeg(this.deg + this.momentumRotation);

@@ -15,7 +15,7 @@ export class Cruiser__Part extends Entity {
     collide(collidingEntity) {
         if (collidingEntity.type === 'cruiser_part') {
             if (collidingEntity instanceof Shield) {
-                collidingEntity.cruiser.shieldEnergyStored -= 2000;
+                collidingEntity.cruiser.shieldEnergyStored -= 1000;
                 collidingEntity.tryTurnOff();
             } else {
                 collidingEntity.cruiser.health--;
