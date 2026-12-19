@@ -21,6 +21,12 @@ export class Cruiser__Part extends Entity {
                 collidingEntity.cruiser.health--;
                 collidingEntity.cruiser.tryKill();
             }
+            if (this.cruiser.throttle > 0) {
+                this.cruiser.throttle = Math.round((this.cruiser.throttle - 0.1 + Number.EPSILON) * 100) / 100;
+            } else {
+                this.cruiser.throttle = 0;
+            }
+            this.cruiser.updateSpeed();
             if (this.cruiser.x > collidingEntity.cruiser.x) {
                 this.cruiser.x++;
             } else {

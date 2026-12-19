@@ -11,7 +11,7 @@ export const VISUALS = {
     laser: {width: 80, height: 80},
     thruster_booster: {width: 80, height: 80},
     thruster_main: {width: 80, height: 80},
-    shield: {width: 135, height: 135}
+    shield: {width: 150, height: 150}
 }
 
 function loadSprite(src) {
