@@ -185,7 +185,7 @@ $(document).on("keyup", function (event) {
             break;
     }
 });
-/*
+
 // shooting lasers
 $('canvas').on('click', (event) => {
     if (controlledEntity) {
@@ -196,7 +196,7 @@ $('canvas').on('click', (event) => {
     }
 })
 // powering up
-$('#lasersUP').on('click', () => {
+/*$('#lasersUP').on('click', () => {
     if (controlledEntity) {
         controlledEntity.lasersEnergyAllocated += 5;
     }

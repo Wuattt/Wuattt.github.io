@@ -54,10 +54,6 @@ socket.on('chatmessage', (text) => {
     }, 2000);
     input.before(usedCommand);
 });
-socket.on('shoot laser', (targetX, targetY, entityID) => {
-    let shootingEntity = Array.from(entitiesListGet()).find(e => e.id === entityID);
-    shootingEntity.shootLaser(targetX, targetY);
-})
 socket.on('kill', (entityID) => {
     let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
     if (entity) {

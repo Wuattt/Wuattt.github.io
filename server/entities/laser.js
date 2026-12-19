@@ -8,7 +8,6 @@ export class Laser extends Entity {
         this.type = 'laser';
         this.width = 80;
         this.height = 80;
-        // this.sprite.src = './Images/Sprites/laser-sprites/33.png';
         this.baseSpeed = 2;
         this.speed = this.baseSpeed;
         this.momentumAlong = this.baseSpeed *  this.speed;
@@ -33,7 +32,6 @@ export class Laser extends Entity {
         this.kill();
     }
     kill () {
-        clearInterval(this.fly);
         entitiesListDelete(this);
     }
 }

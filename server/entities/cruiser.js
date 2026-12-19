@@ -13,9 +13,6 @@ export class Battlecruiser extends Entity {
         this.player = null;
         this.width = 81;
         this.height = 118;
-        // this.sprite.src = './Images/Sprites/battlecruiser.png';
-        // this.thrusterSprite = new Image;
-        // this.thrusterSprite.src = './Images/Sprites/laser-sprites/01.png';
         this.bow = new Cruiser__Bow(x, y, deg, this, 'bow');
         this.leftBow = new Cruiser__leftBow(x, y, deg, this, 'leftBow');
         this.rightBow = new Cruiser__rightBow(x, y, deg, this, 'rightBow');
@@ -32,7 +29,7 @@ export class Battlecruiser extends Entity {
         this.shieldEnergyDraw = 5;
         this.shieldCapacity = this.shieldEnergyAllocated * 1000;
         this.shieldEnergyMax = 150000;
-        this.lasersEnergyStored = 1000;
+        this.lasersEnergyStored = 15000;
         this.lasersEnergyMax = 20000;
         this.lasersEnergyAllocated = 5;
         this.lasersEnergyDraw = 5;
@@ -118,7 +115,7 @@ export class Battlecruiser extends Entity {
         if (targetX - this.x < 0) {
             degree = -degree;
         }
-        // new Laser(this.x, this.y, degree, this);
+        new Laser(this.x, this.y, degree, this);
     }
     kill() {
         if (this.isDead) {
@@ -156,7 +153,7 @@ export class Battlecruiser extends Entity {
             entitiesList.delete(this.rightWing);
             entitiesList.delete(this);
         }, 3000);
-        if (controlledEntity == this) {
+        if (controlledEntity === this) {
             controlledEntity = null;
         }
     }

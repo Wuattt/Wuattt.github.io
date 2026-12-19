@@ -137,8 +137,9 @@ io.on('connection', (socket) => {
             entity.isSpeedBoostOn = 0;
             entity.updateSpeed();
         });
-        socket.on('shoot laser', (targetX, targetY, shootingEntity) => {
-            io.emit('shoot laser', targetX, targetY, shootingEntity)
+        socket.on('shoot laser', (targetX, targetY, entityID) => {
+            let shootingEntity = Array.from(entitiesListGet()).find(e => e.id === entityID);
+            shootingEntity.shootLaser(targetX, targetY);
         });
         socket.on('reset', () => {
             dragon.x = 450;
