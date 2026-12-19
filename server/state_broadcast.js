@@ -40,7 +40,7 @@ const packEntitiesState = (entities) => {
         view.setUint8(offset, ENTITY_TYPE[entity.type.toUpperCase()]); offset += 1;
         view.setFloat32(offset, entity.x); offset += 4;
         view.setFloat32(offset, entity.y); offset += 4;
-        view.setUint16(offset, Math.round(entity.deg * 100)); offset += 2;
+        view.setFloat16(offset, Math.round(entity.deg * 100)); offset += 2;
         view.setUint8(offset, Math.round(entity.health)); offset += 1;
     }
     return buffer;

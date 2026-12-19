@@ -12,7 +12,7 @@ export const BYTES_PER_ENTITY =
     1 + // type (Uint8)
     4 + // x (Float32)
     4 + // y (Float32)
-    2 + // deg (Int16)
+    2 + // deg (Float16)
     1;  // hp (Uint8)
 
 // 16 bytes/sec

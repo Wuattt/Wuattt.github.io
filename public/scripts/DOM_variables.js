@@ -31,3 +31,5 @@ export let form = document.getElementById('console-form');
 export let input = document.getElementById('console-input');
 
 export const timerElem = document.getElementById('round-time');
+
+export const debug = document.getElementById('debug');

@@ -9,9 +9,9 @@ import {
     lasers_setup,
     shield_setup,
     shield_draw,
-    lasers, engine_setup, lasers_draw, engine_draw, capacitor, energy_balance, generator
+    lasers, engine_setup, lasers_draw, engine_draw, capacitor, energy_balance, generator, debug
 } from '../DOM_variables.js'
-import {entitiesGet, controlledEntityGet, entitiesFind} from '../gamestate_variables.js'
+import {entitiesGet, controlledEntityGet, entitiesFind, lastCreatedEntityGet} from '../gamestate_variables.js'
 import { SPRITES, VISUALS } from './sprites.js'
 import {gameReady} from "../loading.js";
 
@@ -22,27 +22,31 @@ let controlledEntity = null;
 let sprite = null;
 let visual = null;
 let beingRendered = null;
+let lastCreatedEntity = null;
 
 const updateStatus = () => {
     if (controlledEntity) {
         hull.innerHTML = `Hull: ${controlledEntity.health}`;
         shield.innerHTML = `Shield: ${controlledEntity.shieldEnergyStored} GW`;
-
         shield_setup.innerHTML = `Shield setup: ${controlledEntity.shieldEnergyAllocated} GW/s`;
         shield_draw.innerHTML = `Shield draw: ${controlledEntity.shieldEnergyDraw} GW/s`;
-
         lasers.innerHTML = `Lasers: ${controlledEntity.lasersEnergyStored} GW`;
-
         lasers_setup.innerHTML = `Lasers setup: ${controlledEntity.lasersEnergyAllocated} GW/s`;
         lasers_draw.innerHTML = `Lasers draw: ${controlledEntity.lasersEnergyDraw} GW/s`;
         engine_speed.innerHTML = `Speed: ${controlledEntity.speed} km/s`;
         engine_setup.innerHTML = `Engine setup: ${controlledEntity.engineEnergyAllocated} GW/s`;
         engine_draw.innerHTML = `Engine draw: ${controlledEntity.engineEnergyDraw} GW/s`;
-
         capacitor.innerHTML = `Capacitor: ${controlledEntity.energy} GW`;
-
         generator.innerHTML = `Generator: ${controlledEntity.generatorStrength} GW/s`;
         energy_balance.innerHTML = `Energy balance: ${controlledEntity.generatorStrength - controlledEntity.lasersEnergyDraw - controlledEntity.shieldEnergyDraw - controlledEntity.engineEnergyDraw} GW/s`;
+
+        lastCreatedEntity = lastCreatedEntityGet();
+        if (lastCreatedEntity) {
+            debug.innerHTML = `
+            Type: ${lastCreatedEntity.type}
+            <br>
+            Deg: ${lastCreatedEntity.deg}`;
+        }
     }
 
 }

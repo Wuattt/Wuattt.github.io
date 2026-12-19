@@ -1,4 +1,5 @@
 let entities = new Map;
+let lastCreatedEntity = null;
 
 export function entitiesAdd (iteratedEntity) {
     let foundEntity = entitiesFind(iteratedEntity.id);
@@ -9,6 +10,7 @@ export function entitiesAdd (iteratedEntity) {
     } else {
         entities.set(iteratedEntity.id, iteratedEntity);
     }
+    lastCreatedEntitySet(iteratedEntity.id);
     return foundEntity;
 }
 export function entitiesDelete (entity) {
@@ -19,6 +21,12 @@ export function entitiesGet () {
 }
 export function entitiesFind (id) {
     return entities.get(id);
+}
+export function lastCreatedEntitySet (id) {
+    return lastCreatedEntity = entitiesFind(id);
+}
+export function lastCreatedEntityGet () {
+    return lastCreatedEntity;
 }
 export function cruiserStateSet (cruiserId, property, value) {
     return entitiesFind(cruiserId)[property] = value;

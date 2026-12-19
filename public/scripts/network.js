@@ -25,7 +25,7 @@ const unpackEntitiesState = (buffer) => {
             type: TYPE_NAMES[view.getUint8(offset + 4)],
             x: view.getFloat32(offset + 5),
             y: view.getFloat32(offset + 9),
-            deg: view.getUint16(offset + 13) / 100,
+            deg: view.getFloat16(offset + 13) / 100,
             health: view.getUint8(offset + 15)
         });
         offset += BYTES_PER_ENTITY;
