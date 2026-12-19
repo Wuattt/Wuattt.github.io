@@ -35,6 +35,8 @@ export class Battlecruiser extends Entity {
         this.leftWing = new Cruiser__LeftWing(this);
         this.rightWing = new Cruiser__RightWing(this);
         this.shield = new Shield(this);
+        this.maxHealth = 10000;
+        this.health = 10000;
         this.maxEnergy = 300000;
         this.energy = 10000;
         this.shieldEnergyStored = 10000;

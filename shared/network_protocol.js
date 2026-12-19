@@ -12,7 +12,7 @@ export const BYTES_PER_ENTITY =
     4 + // x (Float32)
     4 + // y (Float32)
     2 + // deg (Float16)
-    1;  // hp (Uint8)
+    2;  // hp (Uint16)
 
 export const BYTES_PER_CRUISER_ENERGY =
     4 + // id (Uint32)

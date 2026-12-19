@@ -58,12 +58,12 @@ const render = (entity, offsetX, offsetY) => {
     visual = VISUALS[entity.type];
     if (!sprite || !visual) return;
 
-    mapCtx.beginPath();
+    /*mapCtx.beginPath();
     mapCtx.strokeStyle = 'red';
     mapCtx.arc(entity.x, entity.y, 30, 0, 2 * Math.PI);
     mapCtx.closePath();
     mapCtx.stroke();
-    mapCtx.strokeStyle = 'black';
+    mapCtx.strokeStyle = 'black';*/
 
     mapCtx.save();
     mapCtx.translate(entity.x, entity.y);
