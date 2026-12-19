@@ -56,7 +56,7 @@ export class Battlecruiser extends Entity {
         this.isSpeedBoostOn = 0;
         this.speedTechLimit = 100;
         this.speedBoost = (this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax));
-        this.speed = this.acceleration * ((this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax)) + (this.isSpeedBoostOn * this.speedBoost));
+        this.speed = this.throttle * ((this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax)) + (this.isSpeedBoostOn * this.speedBoost));
         this.maxSpeed = this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax);
         const cruiserParts = [this.shield, this.bow, this.leftBow, this.rightBow, this.deck, this.aft, this.leftWing, this.rightWing];
         this.moveForwardLoop(cruiserParts);
@@ -88,7 +88,7 @@ export class Battlecruiser extends Entity {
         }
         this.shield.tryRestore();
         if (this.engineEnergyAllocated > 0) {
-            this.engineEnergyDraw = this.engineEnergyAllocated * this.acceleration + (this.speedBoost * this.isSpeedBoostOn);
+            this.engineEnergyDraw = this.engineEnergyAllocated * this.throttle + (this.speedBoost * this.isSpeedBoostOn);
         } else {
             this.engineEnergyDraw = 0;
         }
@@ -111,11 +111,11 @@ export class Battlecruiser extends Entity {
     updateSpeed() {
         this.maxSpeed = this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax);
         this.speedBoost = this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax);
-        this.speed = this.acceleration * ((this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax)) + (this.isSpeedBoostOn * this.speedBoost));
+        this.speed = this.throttle * ((this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax)) + (this.isSpeedBoostOn * this.speedBoost));
     }
     boostSpeed() {
         if (this.energy != undefined && this.energy > 0) {
-            this.speed = this.acceleration * ((this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax)) + (this.isSpeedBoostOn * (this.speedBoost)))
+            this.speed = this.throttle * ((this.speedTechLimit * (this.engineEnergyAllocated / this.engineEnergyMax)) + (this.isSpeedBoostOn * (this.speedBoost)))
         } else {
             return;
         }

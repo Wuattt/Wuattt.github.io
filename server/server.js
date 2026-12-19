@@ -59,10 +59,10 @@ io.on('connection', (socket) => {
         socket.on('accelerate', (entityID, player) => {
             let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
             if (entity) {
-                if (entity.acceleration < 1) {
-                    entity.acceleration = Math.round((entity.acceleration + 0.1 + Number.EPSILON) * 100) / 100;
+                if (entity.throttle < 1) {
+                    entity.throttle = Math.round((entity.throttle + 0.1 + Number.EPSILON) * 100) / 100;
                 } else {
-                    entity.acceleration = 1;
+                    entity.throttle = 1;
                 }
                 entity.updateSpeed();
             }
@@ -70,10 +70,10 @@ io.on('connection', (socket) => {
         socket.on('decelerate', (entityID, player) => {
             let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
             if (entity) {
-                if (entity.acceleration > 0) {
-                    entity.acceleration = Math.round((entity.acceleration - 0.1 + Number.EPSILON) * 100) / 100;
+                if (entity.throttle > 0) {
+                    entity.throttle = Math.round((entity.throttle - 0.1 + Number.EPSILON) * 100) / 100;
                 } else {
-                    entity.acceleration = 0;
+                    entity.throttle = 0;
                 }
                 entity.updateSpeed();
             }
@@ -153,12 +153,12 @@ io.on('connection', (socket) => {
             dragon.x = 450;
             dragon.y = 322;
             dragon.deg = 90;
-            dragon.acceleration = 0;
+            dragon.throttle = 0;
             dragon.updateSpeed();
             cyclops.x = 650;
             cyclops.y = 322;
             cyclops.deg = 270;
-            cyclops.acceleration = 0;
+            cyclops.throttle = 0;
             cyclops.updateSpeed();
         });
         socket.on('cheat_heal', (entityID) => {

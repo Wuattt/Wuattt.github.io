@@ -15,7 +15,7 @@ export class Entity {
         this.baseSpeed = 0;
         this.speed = this.baseSpeed;
         //TODO: move speed stuff to cruiser.js
-        this.acceleration = 0;
+        this.throttle = 0;
         this.rotationSpeed = 1;
         this.momentumAlong = 0;
         this.momentumAcross = 0;
