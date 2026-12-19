@@ -45,7 +45,9 @@ const updateStatus = () => {
             debug.innerHTML = `
             Type: ${lastCreatedEntity.type}
             <br>
-            Deg: ${lastCreatedEntity.deg}`;
+            Deg: ${lastCreatedEntity.deg}
+            <br>
+            Cruiser HP: ${entitiesFind(1).health}`;
         }
     }
 
@@ -55,6 +57,14 @@ const render = (entity, offsetX, offsetY) => {
     sprite = SPRITES[entity.type];
     visual = VISUALS[entity.type];
     if (!sprite || !visual) return;
+
+    mapCtx.beginPath();
+    mapCtx.strokeStyle = 'red';
+    mapCtx.arc(entity.x, entity.y, 30, 0, 2 * Math.PI);
+    mapCtx.closePath();
+    mapCtx.stroke();
+    mapCtx.strokeStyle = 'black';
+
     mapCtx.save();
     mapCtx.translate(entity.x, entity.y);
     mapCtx.rotate(inRad(entity.deg));

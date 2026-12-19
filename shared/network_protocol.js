@@ -6,7 +6,6 @@ export const ENTITY_TYPE = {
     ROCKET: 4
 }
 
-// 16 bytes * 60 tics = 960 bytes/sec
 export const BYTES_PER_ENTITY =
     4 + // id (Uint32)
     1 + // type (Uint8)
@@ -15,14 +14,12 @@ export const BYTES_PER_ENTITY =
     2 + // deg (Float16)
     1;  // hp (Uint8)
 
-// 16 bytes/sec
 export const BYTES_PER_CRUISER_ENERGY =
     4 + // id (Uint32)
     4 + // shieldEnergyStored (Uint32)
     4 + // lasersEnergyStored (Uint32)
     4;  // energy (Uint32)
 
-// 20 bytes/sec
 export const BYTES_PER_CRUISER_SETUP =
     4 + // id (Uint32)
     2 + // shieldEnergyAllocated (Uint16)

@@ -8,7 +8,7 @@ import {dirname, join} from 'node:path';
 import {Server} from 'socket.io';
 import { SET_BROADCAST_INTERVAL } from './state_broadcast.js';
 import { SET_TICK_INTERVAL } from './game_loop.js'
-import { Battlecruiser } from './entities/cruiser.js'
+import { Battlecruiser } from './entities/cruiser/cruiser.js'
 import { entitiesListGet, cruiserPartsListGet, playersAdd, playersDelete, playersGet, playersObjectGet } from './global_variables.js'
 import { normalizeDeg } from '../shared/constants.js'
 
@@ -69,12 +69,14 @@ io.on('connection', (socket) => {
         });
         socket.on('decelerate', (entityID, player) => {
             let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
-            if (entity.acceleration > 0) {
-                entity.acceleration = Math.round((entity.acceleration - 0.1 + Number.EPSILON) * 100) / 100;
-            } else {
-                entity.acceleration = 0;
+            if (entity) {
+                if (entity.acceleration > 0) {
+                    entity.acceleration = Math.round((entity.acceleration - 0.1 + Number.EPSILON) * 100) / 100;
+                } else {
+                    entity.acceleration = 0;
+                }
+                entity.updateSpeed();
             }
-            entity.updateSpeed();
         });
         socket.on('rotateLeft', (entityID, player) => {
             let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
@@ -129,17 +131,23 @@ io.on('connection', (socket) => {
         });
         socket.on('engineBoostOn', (entityID, player) => {
             let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
-            entity.isSpeedBoostOn = 1;
-            entity.updateSpeed();
+            if (entity) {
+                entity.isSpeedBoostOn = 1;
+                entity.updateSpeed();
+            }
         });
         socket.on('engineBoostOff', (entityID, player) => {
             let entity = Array.from(entitiesListGet()).find(e => e.id === entityID);
-            entity.isSpeedBoostOn = 0;
-            entity.updateSpeed();
+            if (entity) {
+                entity.isSpeedBoostOn = 0;
+                entity.updateSpeed();
+            }
         });
         socket.on('shoot laser', (targetX, targetY, entityID) => {
             let shootingEntity = Array.from(entitiesListGet()).find(e => e.id === entityID);
-            shootingEntity.shootLaser(targetX, targetY);
+            if (shootingEntity) {
+                shootingEntity.shootLaser(targetX, targetY);
+            }
         });
         socket.on('reset', () => {
             dragon.x = 450;

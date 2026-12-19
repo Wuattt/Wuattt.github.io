@@ -7,6 +7,8 @@ import {io} from "../server.js";
 export class Entity {
     constructor(x = 0, y = 0, deg = 0) {
         entityIdCounterAdd();
+        entitiesListAdd(this);
+        this.id = entityIdCounterGet();
         this.x = x;
         this.y = y;
         this.deg = deg;
@@ -15,14 +17,9 @@ export class Entity {
         //TODO: move speed stuff to cruiser.js
         this.acceleration = 0;
         this.rotationSpeed = 1;
-        this.momentumAlong = this.baseSpeed * 0;
-        this.momentumAcross = this.baseSpeed * 0;
-        this.momentumRotation = this.rotationSpeed * 0;
-        this.id = entityIdCounterGet();
-        entitiesListAdd(this);
-        // this.sprite = new Image();
-        // this.sprite.src = './Images/Sprites/missing-sprite.png';
-        this.isCruiser = false;
+        this.momentumAlong = 0;
+        this.momentumAcross = 0;
+        this.momentumRotation = 0;
         this.maxHealth = 100;
         this.health = 100;
         this.isDead = false;
@@ -87,24 +84,24 @@ export class Entity {
     async strafeLeft () {
         while (true) {
            if (this.momentumAcross >= 0) {
-                break
-            } 
-            this.x += this.speed * (Math.round(((Math.cos(inRad(this.deg) - Math.PI + Number.EPSILON) * 1000))) / 1000);
-            this.y += this.speed * (Math.round(((Math.sin(inRad(this.deg) - Math.PI + Number.EPSILON) * 1000))) / 1000);
-            await sleep (10);
-        };
+               break
+           }
+           this.x += this.speed * (Math.round(((Math.cos(inRad(this.deg) - Math.PI + Number.EPSILON) * 1000))) / 1000);
+           this.y += this.speed * (Math.round(((Math.sin(inRad(this.deg) - Math.PI + Number.EPSILON) * 1000))) / 1000);
+           await sleep (10);
+        }
     }
     async strafeRight () {
         while (true) {
            if (this.momentumAcross <= 0) {
-                break
-            } 
-            this.x -= this.speed * (Math.round(((Math.cos(inRad(this.deg) - Math.PI + Number.EPSILON) * 1000))) / 1000);
-            this.y -= this.speed * (Math.round(((Math.sin(inRad(this.deg) - Math.PI + Number.EPSILON) * 1000))) / 1000);
-            await sleep (10);
-        };
+               break
+           }
+           this.x -= this.speed * (Math.round(((Math.cos(inRad(this.deg) - Math.PI + Number.EPSILON) * 1000))) / 1000);
+           this.y -= this.speed * (Math.round(((Math.sin(inRad(this.deg) - Math.PI + Number.EPSILON) * 1000))) / 1000);
+           await sleep (10);
+        }
     }
-    async moveForwardLoop () {
+    async moveForwardLoop (cruiserParts) {
         let xWithDelta = null;
         let yWithDelta = null;
         while (true) {
@@ -126,7 +123,11 @@ export class Entity {
             } else {
                 this.y = yWithDelta;
             }
-
+            if (cruiserParts) {
+                for (const part of cruiserParts) {
+                    part.updateCoordinates();
+                }
+            }
             await sleep(10);
         }
     }

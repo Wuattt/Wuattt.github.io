@@ -56,5 +56,4 @@ socket.on('chatmessage', (text) => {
 });
 socket.on('kill', (id) => {
     entitiesDelete(id);
-    console.log(entitiesFind(id));
 });
