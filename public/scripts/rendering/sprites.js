@@ -1,8 +1,9 @@
 export const SPRITES = {
     cruiser: loadSprite('/Images/Sprites/battlecruiser.png'),
     laser: loadSprite('/Images/Sprites/laser.png'),
-    thruster_booster: loadSprite('/Images/Sprites/thruster_booster.png'),
-    thruster_main: loadSprite('/Images/Sprites/thruster_main.png'),
+    laser_mirrored: loadSprite('/Images/Sprites/laser-mirrored.png'),
+    thruster_booster: loadSprite('/Images/Sprites/thruster-booster.png'),
+    thruster_main: loadSprite('/Images/Sprites/thruster-main.png'),
     shield: loadSprite('/Images/Sprites/shield.png'),
 }
 export const VISUALS = {

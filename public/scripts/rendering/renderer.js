@@ -58,9 +58,9 @@ const render = (entity, offsetX, offsetY) => {
     mapCtx.save();
     mapCtx.translate(entity.x, entity.y);
     mapCtx.rotate(inRad(entity.deg));
-    mapCtx.drawImage(sprite, -visual.width / 2, -visual.height / 2, visual.width, visual.height);
     switch(entity.type) {
         case 'cruiser':
+            mapCtx.drawImage(sprite, -visual.width / 2, -visual.height / 2, visual.width, visual.height);
             if (entity.speed > 0) {
                 let height;
                 let width;
@@ -87,6 +87,15 @@ const render = (entity, offsetX, offsetY) => {
             mapCtx.globalAlpha = entity.shieldEnergyStored / entity.shieldEnergyMax;
             mapCtx.drawImage(sprite, -visual.width / 2, -visual.height / 2, visual.width, visual.height);
             mapCtx.globalAlpha = 1;
+            break;
+        case 'laser':
+            if (Math.random() >= 0.5) {
+                sprite = SPRITES['laser_mirrored'];
+            }
+            mapCtx.drawImage(sprite, -visual.width / 2, -visual.height / 2, visual.width, visual.height);
+            break;
+        default:
+            mapCtx.drawImage(sprite, -visual.width / 2, -visual.height / 2, visual.width, visual.height);
             break;
     }
     mapCtx.restore();

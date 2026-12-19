@@ -8,7 +8,7 @@ export class Laser extends Entity {
         this.type = 'laser';
         this.width = 80;
         this.height = 80;
-        this.baseSpeed = 2;
+        this.baseSpeed = 8;
         this.speed = this.baseSpeed;
         this.momentumAlong = this.baseSpeed *  this.speed;
         this.life = 2000;
