@@ -4,6 +4,9 @@ export const damageTypes = [
     {name: 'laser', shieldModifier: 4, hullModifier: 1},
     {name: 'impact', shieldModifier: 1, hullModifier: 1},
 ];
+let entitiesList = new Set;
+let cruiserPartsList = new Set;
+let entityIdCounter = 0;
 
 
 export function playersIdCounterAdd () {
@@ -29,7 +32,6 @@ export function playersObjectGet () {
     return players;
 }
 
-let entitiesList = new Set;
 export function entitiesListAdd (entity) {
     entitiesList.add(entity);
 }
@@ -44,7 +46,6 @@ export function cruisersGet () {
     return Array.from(entitiesListGet()).filter(entity => entity.type === 'cruiser');
 }
 
-let cruiserPartsList = new Set;
 export function cruiserPartsListAdd (entity) {
     cruiserPartsList.add(entity);
 }
@@ -55,7 +56,6 @@ export function cruiserPartsListGet () {
     return cruiserPartsList;
 }
 
-let entityIdCounter = 0;
 export function entityIdCounterAdd () {
     ++entityIdCounter;
 }

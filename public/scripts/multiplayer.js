@@ -1,11 +1,12 @@
 'use strict'
 import { input } from './DOM_variables.js';
 export const socket = io();
-import {entitiesDelete, entitiesFind} from './gamestate_variables.js'
+import {effectsAdd, entitiesDelete, entitiesFind} from './gamestate_variables.js'
 import {controlledEntitySet, controlledEntityGet} from "./gamestate_variables.js";
 import {sleep, TICK_INTERVAL} from "../../shared/constants.js";
 import {gameReady, markConnected, FirstStateReceived} from "./loading.js";
 import {updateTimer} from "./clock.js";
+import {SpawnExplosionEffect} from "./rendering/animations/SpawnExplosionEffect.js";
 
 let playerId = null;
 const setPlayerId = (passedPlayerId) => playerId = passedPlayerId;
@@ -57,3 +58,7 @@ socket.on('chatmessage', (text) => {
 socket.on('kill', (id) => {
     entitiesDelete(id);
 });
+socket.on('spawnExplosionEffect', (x, y) => {
+    const explosion = new SpawnExplosionEffect(x, y);
+    effectsAdd(explosion);
+})

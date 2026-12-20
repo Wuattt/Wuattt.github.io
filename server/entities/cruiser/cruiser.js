@@ -152,7 +152,7 @@ export class Battlecruiser extends Entity {
         entitiesListDelete(this.leftWing);
         entitiesListDelete(this.rightWing);
         entitiesListDelete(this.shield);
-        io.emit('');
+        io.emit('spawnExplosionEffect', this.x, this.y);
         /*if (getControlledEntity === this) {
             controlledEntity = null;
         }*/
