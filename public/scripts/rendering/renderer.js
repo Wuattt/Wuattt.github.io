@@ -92,11 +92,14 @@ const render = (entity, offsetX, offsetY) => {
                 mapCtx.globalAlpha = 1;
             }
             beingRendered = 'shield';
-            sprite = SPRITES[beingRendered];
-            visual = VISUALS[beingRendered];
-            mapCtx.globalAlpha = entity.shieldEnergyStored / entity.shieldEnergyMax;
-            mapCtx.drawImage(sprite, -visual.width / 2, -visual.height / 2, visual.width, visual.height);
-            mapCtx.globalAlpha = 1;
+            const isShieldUp = entity.shieldEnergyStored > entity.shieldEnergyAllocated * 1000 * 0.2;
+            if (isShieldUp) {
+                sprite = SPRITES[beingRendered];
+                visual = VISUALS[beingRendered];
+                mapCtx.globalAlpha = entity.shieldEnergyStored / entity.shieldEnergyMax;
+                mapCtx.drawImage(sprite, -visual.width / 2, -visual.height / 2, visual.width, visual.height);
+                mapCtx.globalAlpha = 1;
+            }
             break;
         case 'laser':
             if (Math.random() >= 0.5) {

@@ -1,5 +1,11 @@
 'use strict'
-import {entityIdCounterGet, entityIdCounterAdd, entitiesListAdd, entitiesListDelete} from '../global_variables.js'
+import {
+    entityIdCounterGet,
+    entityIdCounterAdd,
+    entitiesListAdd,
+    entitiesListDelete,
+    damageTypes
+} from '../global_variables.js'
 import {inDeg, inRad, sleep, normalizeDeg, MAP_WIDTH, MAP_HEIGHT} from '../../shared/constants.js';
 import {io} from "../server.js";
 
@@ -135,6 +141,18 @@ export class Entity {
         while (true) {
             this.deg = normalizeDeg(this.deg + this.momentumRotation);
             await sleep (10);
+        }
+    }
+    dealDamage (entity, amount, type) {
+        const damageType = damageTypes.find(e => e.name === type);
+        if (entity.cruiser.isShieldUp === true) {
+            entity.cruiser.shieldEnergyStored -= amount * damageType.shieldModifier;
+            entity.cruiser.shield.tryTurnOff();
+            console.log('dealt ' + amount * damageType.shieldModifier + ' to shields!');
+        } else if (entity.type === 'cruiser_part') {
+            entity.cruiser.health -= amount * damageType.hullModifier;
+            entity.cruiser.tryKill();
+            console.log('dealt ' + amount * damageType.hullModifier + ' to hull!');
         }
     }
 }

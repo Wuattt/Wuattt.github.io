@@ -1,5 +1,11 @@
 'use strict'
 let playersIdCounter = 0;
+export const damageTypes = [
+    {name: 'laser', shieldModifier: 4, hullModifier: 1},
+    {name: 'impact', shieldModifier: 1, hullModifier: 1},
+];
+
+
 export function playersIdCounterAdd () {
     return playersIdCounter++;
 }

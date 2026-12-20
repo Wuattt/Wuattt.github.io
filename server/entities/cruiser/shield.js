@@ -11,12 +11,18 @@ export class Shield extends Cruiser__Part {
     tryRestore() {
         if (this.cruiser.shieldEnergyStored > this.cruiser.shieldCapacity * 0.2) {
             this.size = 70;
+            this.cruiser.isShieldUp = true;
+        } else {
+            this.cruiser.isShieldUp = false;
         }
     }
     tryTurnOff() {
         if (this.cruiser.shieldEnergyStored <= 0) {
             this.cruiser.shieldEnergyStored = 0;
             this.size = 4;
+            this.cruiser.isShieldUp = false;
+        } else {
+            this.cruiser.isShieldUp = true;
         }
     }
 }

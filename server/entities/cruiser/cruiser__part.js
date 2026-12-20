@@ -1,6 +1,5 @@
 import { Entity } from '../entity.js'
 import { cruiserPartsListAdd } from '../../global_variables.js'
-import {Shield} from "./shield.js";
 
 export class Cruiser__Part extends Entity {
     constructor(x = 0, y = 0, deg = 0, size = 1, cruiser, cruiserPart) {
@@ -14,13 +13,7 @@ export class Cruiser__Part extends Entity {
 
     collide(collidingEntity) {
         if (collidingEntity.type === 'cruiser_part') {
-            if (collidingEntity instanceof Shield) {
-                collidingEntity.cruiser.shieldEnergyStored -= 1000;
-                collidingEntity.tryTurnOff();
-            } else {
-                collidingEntity.cruiser.health--;
-                collidingEntity.cruiser.tryKill();
-            }
+            this.dealDamage(collidingEntity, 1000, 'impact');
             if (this.cruiser.throttle > 0) {
                 this.cruiser.throttle = Math.round((this.cruiser.throttle - 0.1 + Number.EPSILON) * 100) / 100;
             } else {

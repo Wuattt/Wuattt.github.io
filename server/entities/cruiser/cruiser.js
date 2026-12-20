@@ -39,11 +39,12 @@ export class Battlecruiser extends Entity {
         this.health = 10000;
         this.maxEnergy = 300000;
         this.energy = 10000;
-        this.shieldEnergyStored = 10000;
+        this.shieldEnergyStored = 25000;
         this.shieldEnergyAllocated = 100;
         this.shieldEnergyDraw = 5;
         this.shieldCapacity = this.shieldEnergyAllocated * 1000;
         this.shieldEnergyMax = 150000;
+        this.isShieldUp = this.shieldEnergyStored > this.shieldCapacity * 0.2;
         this.lasersEnergyStored = 15000;
         this.lasersEnergyMax = 20000;
         this.lasersEnergyAllocated = 5;
@@ -51,6 +52,8 @@ export class Battlecruiser extends Entity {
         this.engineEnergyAllocated = 5;
         this.engineEnergyMax = 100;
         this.engineEnergyDraw = 5;
+        this.utilitiesEnergyAllocated = 0;
+        this.utilitiesEnergyDraw = 0;
         this.generatorStrength = 300;
         this.baseSpeed = 1;
         this.isSpeedBoostOn = 0;
@@ -167,6 +170,7 @@ export class Battlecruiser extends Entity {
             entitiesListDelete(this.aft);
             entitiesListDelete(this.leftWing);
             entitiesListDelete(this.rightWing);
+            entitiesListDelete(this.shield);
         }, 3000);
         /*if (getControlledEntity === this) {
             controlledEntity = null;

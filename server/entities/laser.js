@@ -1,6 +1,6 @@
 'use strict'
 import { Entity } from './entity.js'
-import { entitiesListGet, entitiesListDelete } from '../global_variables.js';
+import {entitiesListGet, entitiesListDelete, damageTypes} from '../global_variables.js';
 import { Shield } from "./cruiser/shield.js";
 
 export class Laser extends Entity {
@@ -24,13 +24,7 @@ export class Laser extends Entity {
         }, this.life);
     };
     collide (collidingEntity) {
-        if (collidingEntity instanceof Shield) {
-            collidingEntity.cruiser.shieldEnergyStored -= 2000;
-            collidingEntity.tryTurnOff();
-        } else if (collidingEntity.type === 'cruiser_part') {
-            collidingEntity.cruiser.health -= 10;
-            collidingEntity.cruiser.tryKill();
-        }
+        this.dealDamage(collidingEntity, 1000, 'laser');
         this.kill();
     }
 }
