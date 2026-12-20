@@ -16,6 +16,7 @@ import {Cruiser__Deck} from "./Deck.js";
 import {Cruiser__Aft} from "./Aft.js";
 import {Cruiser__LeftWing} from "./LeftWing.js";
 import {Cruiser__RightWing} from "./RightWing.js";
+import {io} from "../../server.js";
 
 
 export class Battlecruiser extends Entity {
@@ -143,35 +144,15 @@ export class Battlecruiser extends Entity {
         this.isSpeedBoostOn = 0;
         this.isDead = true;
         this.energy = 0;
-        /* setTimeout(() => {
-            this.sprite.src = './Images/Sprites/explosion-sprites/Explosions pack/explosion-1-g/Sprites/frame1.png';
-        }, 100);
-        setTimeout(() => {
-            this.sprite.src = './Images/Sprites/explosion-sprites/Explosions pack/explosion-1-g/Sprites/frame2.png';
-        }, 500);
-        setTimeout(() => {
-            this.sprite.src = './Images/Sprites/explosion-sprites/Explosions pack/explosion-1-g/Sprites/frame3.png';
-        }, 1000);
-        setTimeout(() => {
-            this.sprite.src = './Images/Sprites/explosion-sprites/Explosions pack/explosion-1-g/Sprites/frame4.png';
-        }, 1500);
-        setTimeout(() => {
-            this.sprite.src = './Images/Sprites/explosion-sprites/Explosions pack/explosion-1-g/Sprites/frame5.png';
-        }, 2000);
-        setTimeout(() => {
-            this.sprite.src = './Images/Sprites/explosion-sprites/Explosions pack/explosion-1-g/Sprites/frame6.png';
-        }, 2500); */
-        setTimeout(() => {
-            // this.sprite.src = './Images/Sprites/empty.png';
-            entitiesListDelete(this.bow);
-            entitiesListDelete(this.leftBow);
-            entitiesListDelete(this.rightBow);
-            entitiesListDelete(this.deck);
-            entitiesListDelete(this.aft);
-            entitiesListDelete(this.leftWing);
-            entitiesListDelete(this.rightWing);
-            entitiesListDelete(this.shield);
-        }, 3000);
+        entitiesListDelete(this.bow);
+        entitiesListDelete(this.leftBow);
+        entitiesListDelete(this.rightBow);
+        entitiesListDelete(this.deck);
+        entitiesListDelete(this.aft);
+        entitiesListDelete(this.leftWing);
+        entitiesListDelete(this.rightWing);
+        entitiesListDelete(this.shield);
+        io.emit('');
         /*if (getControlledEntity === this) {
             controlledEntity = null;
         }*/

@@ -9,20 +9,15 @@ export class Shield extends Cruiser__Part {
         this.y = this.cruiser.y;
     }
     tryRestore() {
-        if (this.cruiser.shieldEnergyStored > this.cruiser.shieldCapacity * 0.2) {
+        this.cruiser.isShieldUp = this.cruiser.shieldEnergyStored > this.cruiser.shieldCapacity * 0.2;
+        if (this.cruiser.isShieldUp) {
             this.size = 70;
-            this.cruiser.isShieldUp = true;
-        } else {
-            this.cruiser.isShieldUp = false;
         }
     }
     tryTurnOff() {
-        if (this.cruiser.shieldEnergyStored <= 0) {
-            this.cruiser.shieldEnergyStored = 0;
-            this.size = 4;
-            this.cruiser.isShieldUp = false;
-        } else {
-            this.cruiser.isShieldUp = true;
+        this.cruiser.isShieldUp = this.cruiser.shieldEnergyStored > this.cruiser.shieldCapacity * 0.2;
+        if (!this.cruiser.isShieldUp) {
+            this.size = 1;
         }
     }
 }
